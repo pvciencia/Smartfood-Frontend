@@ -20,7 +20,9 @@ export function LoginForm() {
   // Load remembered email only if user previously saved it
   useEffect(() => {
     try {
-      const savedEmail = localStorage.getItem("foodcore_saved_email")
+      const savedEmail =
+        localStorage.getItem("smartfood_saved_email") ||
+        localStorage.getItem("foodcore_saved_email")
       if (savedEmail) {
         setEmail(savedEmail)
         setRememberMe(true)
@@ -41,8 +43,9 @@ export function LoginForm() {
       // Save or remove remembered email
       try {
         if (rememberMe && email.trim()) {
-          localStorage.setItem("foodcore_saved_email", email.trim())
+          localStorage.setItem("smartfood_saved_email", email.trim())
         } else {
+          localStorage.removeItem("smartfood_saved_email")
           localStorage.removeItem("foodcore_saved_email")
         }
       } catch {}
@@ -61,10 +64,10 @@ export function LoginForm() {
       {/* Mobile Brand Header (Visible only on mobile/tablet screens) */}
       <div className="flex lg:hidden flex-col items-center text-center space-y-2">
         <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#874800] to-[#F39200] text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#F39200]/30">
-          FC
+          SF
         </div>
         <span className="text-2xl font-extrabold text-[#1A1A1A] dark:text-[#F8F5EE] tracking-tight">
-          FoodCore
+          SmartFood
         </span>
       </div>
 
@@ -111,7 +114,7 @@ export function LoginForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="ejemplo@foodcore.com"
+                placeholder="ejemplo@smartfood.com"
                 className="w-full pl-11 pr-4 py-3 bg-[#FAF8F3] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/20 transition-all"
               />
             </div>
@@ -205,7 +208,7 @@ export function LoginForm() {
 
       {/* Footer Info */}
       <div className="text-center text-xs text-zinc-400 dark:text-zinc-500">
-        ¿Dudas con tu acceso? Contacta a Soporte Técnico de FoodCore
+        ¿Dudas con tu acceso? Contacta a Soporte Técnico de SmartFood
       </div>
     </div>
   )

@@ -11,8 +11,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "FoodCore - POS & Restobar Management",
-  description: "Sistema de gestión de punto de venta y restobar FoodCore",
+  title: "SmartFood - POS & Restobar Management",
+  description: "Sistema de gestión de punto de venta y restobar SmartFood",
 }
 
 export default function RootLayout({

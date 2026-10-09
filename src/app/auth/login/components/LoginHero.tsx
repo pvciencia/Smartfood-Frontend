@@ -58,11 +58,11 @@ export function LoginHero() {
       {/* Top Header / Brand Title */}
       <div className="relative z-10 flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#874800] to-[#F39200] text-white flex items-center justify-center font-black text-lg shadow-lg shadow-[#F39200]/30 border border-[#F39200]/40">
-          FC
+          SF
         </div>
         <div>
           <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-amber-100 to-[#F39200]">
-            FoodCore
+            SmartFood
           </span>
           <span className="block text-[11px] uppercase tracking-widest text-amber-200/70 font-semibold">
             POS & Resto Suite
@@ -119,7 +119,7 @@ export function LoginHero() {
           </span>
           <span className="font-semibold text-[#F8F5EE]">Servicios v2.4 Activos</span>
         </div>
-        <span>© {new Date().getFullYear()} FoodCore Inc.</span>
+        <span>© {new Date().getFullYear()} SmartFood Inc.</span>
       </div>
     </div>
   )

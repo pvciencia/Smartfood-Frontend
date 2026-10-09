@@ -4,8 +4,8 @@ import { LoginForm } from "./components/LoginForm"
 import { LoginHero } from "./components/LoginHero"
 
 export const metadata: Metadata = {
-  title: "Iniciar Sesión | FoodCore POS & Restaurant",
-  description: "Accede al sistema de gestión gastronómica y punto de venta FoodCore.",
+  title: "Iniciar Sesión | SmartFood POS & Restaurant",
+  description: "Accede al sistema de gestión gastronómica y punto de venta SmartFood.",
 }
 
 export default function LoginPage() {
