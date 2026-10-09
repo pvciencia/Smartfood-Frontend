@@ -98,7 +98,7 @@ export const BodegaProductModal: React.FC<BodegaProductModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Package className="w-4 h-4" />
             </div>
             <div>
@@ -165,7 +165,7 @@ export const BodegaProductModal: React.FC<BodegaProductModalProps> = ({
                 placeholder="0.00"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl font-bold text-purple-700 dark:text-purple-400"
+                className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl font-bold text-emerald-700 dark:text-emerald-400"
                 required
               />
             </div>
@@ -198,7 +198,7 @@ export const BodegaProductModal: React.FC<BodegaProductModalProps> = ({
             <Button
               type="submit"
               disabled={isSubmitting || categoryOptions.length === 0}
-              className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-md shadow-purple-600/30"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30"
             >
               <Plus className="w-3.5 h-3.5 mr-1" />
               {isSubmitting ? "Guardando..." : "Guardar Producto"}

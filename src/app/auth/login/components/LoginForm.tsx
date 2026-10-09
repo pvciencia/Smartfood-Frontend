@@ -60,23 +60,23 @@ export function LoginForm() {
     <div className="w-full max-w-md mx-auto space-y-8">
       {/* Mobile Brand Header (Visible only on mobile/tablet screens) */}
       <div className="flex lg:hidden flex-col items-center text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center font-black text-xl shadow-lg shadow-purple-600/40">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#874800] to-[#F39200] text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#F39200]/30">
           FC
         </div>
-        <span className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight">
+        <span className="text-2xl font-extrabold text-[#1A1A1A] dark:text-[#F8F5EE] tracking-tight">
           FoodCore
         </span>
       </div>
 
       {/* Main Login Card */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-xl shadow-purple-950/5 rounded-3xl p-7 sm:p-9 transition-all">
+      <div className="bg-white dark:bg-[#1A1A1A] border border-[#E5DFD3] dark:border-[#262626] shadow-xl shadow-black/5 rounded-3xl p-7 sm:p-9 transition-all">
         {/* Form Title & Subtitle */}
         <div className="space-y-2 text-center sm:text-left mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/50 border border-purple-200/60 dark:border-purple-800/40 text-purple-700 dark:text-purple-300 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F39200]/15 dark:bg-[#F39200]/20 border border-[#F39200]/30 text-[#874800] dark:text-[#FDBA74] text-xs font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-[#F39200]" />
             <span>Acceso al Sistema</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight">
             Bienvenido de nuevo
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
@@ -112,7 +112,7 @@ export function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ejemplo@foodcore.com"
-                className="w-full pl-11 pr-4 py-3 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full pl-11 pr-4 py-3 bg-[#FAF8F3] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/20 transition-all"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export function LoginForm() {
                   e.preventDefault()
                   alert("Por favor contacta al administrador de la sucursal para restablecer tu contraseña.")
                 }}
-                className="text-xs font-semibold text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 transition-colors hover:underline"
+                className="text-xs font-semibold text-[#874800] hover:text-[#F39200] dark:text-[#FDBA74] dark:hover:text-amber-200 transition-colors hover:underline"
               >
                 ¿Olvidaste tu contraseña?
               </a>
@@ -148,7 +148,7 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-11 pr-11 py-3 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full pl-11 pr-11 py-3 bg-[#FAF8F3] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/20 transition-all"
               />
               <button
                 type="button"
@@ -172,7 +172,7 @@ export function LoginForm() {
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 rounded-sm border-zinc-300 dark:border-zinc-700 text-purple-600 focus:ring-purple-600/20 accent-purple-600 cursor-pointer"
+              className="w-4 h-4 rounded-sm border-[#E5DFD3] dark:border-zinc-700 text-[#F39200] focus:ring-[#F39200]/30 accent-[#F39200] cursor-pointer"
             />
             <label
               htmlFor="remember"
@@ -186,7 +186,7 @@ export function LoginForm() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 mt-2 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-purple-600/30 hover:shadow-purple-600/40 transition-all duration-200 active:scale-[0.98] group flex items-center justify-center gap-2 text-base cursor-pointer"
+            className="w-full h-12 mt-2 bg-gradient-to-r from-[#874800] via-[#D97706] to-[#F39200] hover:from-[#703A00] hover:to-[#D97706] text-white font-bold rounded-xl shadow-lg shadow-[#F39200]/30 hover:shadow-[#F39200]/40 transition-all duration-200 active:scale-[0.98] group flex items-center justify-center gap-2 text-base cursor-pointer"
           >
             {isLoading ? (
               <>

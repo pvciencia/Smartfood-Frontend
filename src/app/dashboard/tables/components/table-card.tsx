@@ -79,23 +79,23 @@ export const TableCard: React.FC<TableCardProps> = ({
       className="relative group transition-all"
     >
       <Card
-        className={`cursor-grab active:cursor-grabbing hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] transition-all relative overflow-hidden flex flex-col justify-between h-full ${isDragOver
-          ? "border-2 border-purple-500 bg-purple-50/80 dark:bg-purple-950/60 shadow-lg scale-[1.02]"
-          : "border-zinc-200 dark:border-zinc-800"
+        className={`cursor-grab active:cursor-grabbing hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] transition-all relative overflow-hidden flex flex-col justify-between h-full bg-card border-border ${isDragOver
+          ? "border-2 border-[#F39200] bg-[#F39200]/10 shadow-lg scale-[1.02]"
+          : "border-[#E5DFD3] dark:border-zinc-800"
           }`}
       >
         {/* Drag Hint Banner on Hover */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-[#F39200] opacity-0 group-hover:opacity-100 transition-opacity" />
 
         <div>
           {/* Header Row */}
           <div className="flex items-start justify-between mb-3.5 gap-2">
             <Link href={targetHref} className="flex items-center gap-3.5 flex-1 min-w-0">
-              <div className="px-3 h-10 min-w-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center font-black text-zinc-900 dark:text-zinc-100 text-base group-hover:bg-purple-600 group-hover:text-white dark:group-hover:bg-purple-500 transition-colors shrink-0 shadow-xs">
+              <div className="px-3 h-10 min-w-10 rounded-xl bg-[#ECE8DE] dark:bg-zinc-800 flex items-center justify-center font-black text-zinc-900 dark:text-zinc-100 text-base group-hover:bg-[#F39200] group-hover:text-white dark:group-hover:bg-[#F39200] transition-colors shrink-0 shadow-xs">
                 {avatarLabel}
               </div>
               <div className="truncate">
-                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-3xl group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors truncate tracking-tight">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-3xl group-hover:text-[#F39200] dark:group-hover:text-[#F39200] transition-colors truncate tracking-tight">
                   {combinedLabel}
                 </h3>
                 {table.waiter && (
@@ -117,7 +117,7 @@ export const TableCard: React.FC<TableCardProps> = ({
                   onClick={(e) => {
                     e.stopPropagation()
                   }}
-                  className="p-1 rounded-lg bg-zinc-100 hover:bg-purple-100 dark:bg-zinc-800 dark:hover:bg-purple-950 text-zinc-500 hover:text-purple-700 dark:hover:text-purple-300 transition-colors cursor-pointer"
+                  className="p-1 rounded-lg bg-[#ECE8DE] hover:bg-[#F39200]/20 dark:bg-zinc-800 dark:hover:bg-[#F39200]/20 text-zinc-600 hover:text-[#874800] dark:hover:text-[#FDBA74] transition-colors cursor-pointer"
                   title="Ver Historial de Ventas"
                 >
                   <History className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export const TableCard: React.FC<TableCardProps> = ({
         </div>
 
         {/* Footer info & Link Action */}
-        <Link href={targetHref} className="block pt-3 border-t border-zinc-100 dark:border-zinc-800/60 text-xs text-zinc-500">
+        <Link href={targetHref} className="block pt-3 border-t border-[#E5DFD3] dark:border-zinc-800/60 text-xs text-zinc-500">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {elapsed ? (
@@ -186,7 +186,7 @@ export const TableCard: React.FC<TableCardProps> = ({
 
             <div className="flex items-center gap-1.5 font-medium">
               {roundsCount > 0 && (
-                <Badge variant="secondary" className="text-[10px] py-0.5 bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 font-bold">
+                <Badge variant="secondary" className="text-[10px] py-0.5 bg-[#F39200]/15 text-[#874800] dark:bg-[#F39200]/20 dark:text-[#FDBA74] font-bold">
                   {roundsCount} {roundsCount === 1 ? "ronda" : "rondas"}
                 </Badge>
               )}

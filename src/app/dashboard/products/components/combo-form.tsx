@@ -254,16 +254,16 @@ export const ComboForm: React.FC<ComboFormProps> = ({
 
   const containerClasses = isModal
     ? "p-6 space-y-5"
-    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs"
+    : "bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs"
 
   return (
     <div className={containerClasses}>
       {/* Header */}
       {showHeader && (
-        <div className="border-b border-zinc-100 dark:border-zinc-800 pb-3 flex items-center justify-between">
+        <div className="border-b border-[#E5DFD3] dark:border-zinc-800 pb-3 flex items-center justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <Boxes className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h2 className="text-base font-extrabold text-[#1A1A1A] dark:text-zinc-100 flex items-center gap-2">
+              <Boxes className="w-5 h-5 text-[#874800] dark:text-[#F39200]" />
               Registrar Combo
             </h2>
             <p className="text-xs text-zinc-500 font-medium">
@@ -275,9 +275,9 @@ export const ComboForm: React.FC<ComboFormProps> = ({
             onClick={fetchNextName}
             disabled={isLoadingNextName}
             title="Obtener siguiente nombre sugerido"
-            className="p-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl border border-[#E5DFD3] dark:border-zinc-700 text-zinc-500 hover:text-[#874800] dark:hover:text-[#F39200] hover:bg-[#ECE8DE] dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoadingNextName ? "animate-spin text-indigo-600" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoadingNextName ? "animate-spin text-[#874800]" : ""}`} />
           </button>
         </div>
       )}
@@ -290,7 +290,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
               Nombre del Combo
             </Label>
             {isLoadingNextName && (
-              <span className="text-[10px] text-indigo-500 font-medium animate-pulse">
+              <span className="text-[10px] text-[#874800] dark:text-[#F39200] font-medium animate-pulse">
                 Consultando nombre...
               </span>
             )}
@@ -300,7 +300,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
             placeholder="Ej. Combo Familiar 1"
             value={comboName}
             onChange={(e) => setComboName(e.target.value)}
-            className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl"
+            className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl border-[#E5DFD3]"
           />
         </div>
 
@@ -321,13 +321,13 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                   setProductSearch(e.target.value)
                   setIsSearchOpen(true)
                 }}
-                className="pl-9 bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl"
+                className="pl-9 bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl border-[#E5DFD3]"
               />
             </div>
 
             {/* Dropdown list of available products */}
             {isSearchOpen && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl max-h-52 overflow-y-auto p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100 scrollbar-thin">
+              <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl shadow-xl max-h-52 overflow-y-auto p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100 scrollbar-thin">
                 {filteredProducts.length === 0 ? (
                   <div className="px-3 py-3 text-center text-xs text-zinc-400 font-medium">
                     No se encontraron productos
@@ -342,8 +342,8 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                         onClick={() => handleAddProduct(p)}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer text-left ${
                           isAlreadyAdded
-                            ? "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200"
-                            : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80"
+                            ? "bg-[#F39200]/15 dark:bg-[#F39200]/25 text-[#874800] dark:text-[#F39200]"
+                            : "text-zinc-700 dark:text-zinc-300 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/80"
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -351,10 +351,10 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                           <p className="text-[10px] text-zinc-400 truncate">{p.category}</p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-[#1A1A1A] dark:text-zinc-100">
                             S/ {(typeof p.price === "number" ? p.price : parseFloat(p.price) || 0).toFixed(2)}
                           </span>
-                          <span className="p-1 rounded-lg bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300">
+                          <span className="p-1 rounded-lg bg-[#ECE8DE] dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300">
                             <Plus className="w-3 h-3" />
                           </span>
                         </div>
@@ -371,7 +371,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between">
             <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <Layers className="w-3.5 h-3.5 text-[#874800] dark:text-[#F39200]" />
               Contenido del Combo ({items.length})
             </Label>
             {items.length > 0 && (
@@ -386,7 +386,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
           </div>
 
           {items.length === 0 ? (
-            <div className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 text-center bg-zinc-50/50 dark:bg-zinc-800/20">
+            <div className="border border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-2xl p-4 text-center bg-zinc-50/50 dark:bg-zinc-800/20">
               <p className="text-xs text-zinc-400 font-medium">
                 Usa el buscador arriba para añadir platos y bebidas al combo
               </p>
@@ -396,10 +396,10 @@ export const ComboForm: React.FC<ComboFormProps> = ({
               {items.map((item) => (
                 <div
                   key={item.productId}
-                  className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/40 text-xs"
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#E5DFD3] dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/40 text-xs"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-zinc-800 dark:text-zinc-200 truncate">
+                    <p className="font-bold text-[#1A1A1A] dark:text-zinc-200 truncate">
                       {item.name}
                     </p>
                     <p className="text-[10px] text-zinc-400">
@@ -412,7 +412,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                     <button
                       type="button"
                       onClick={() => handleUpdateQuantity(item.productId, -1)}
-                      className="w-6 h-6 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition cursor-pointer"
+                      className="w-6 h-6 rounded-lg border border-[#E5DFD3] dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-[#ECE8DE] dark:hover:bg-zinc-700 transition cursor-pointer"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
@@ -428,7 +428,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                     <button
                       type="button"
                       onClick={() => handleUpdateQuantity(item.productId, 1)}
-                      className="w-6 h-6 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition cursor-pointer"
+                      className="w-6 h-6 rounded-lg border border-[#E5DFD3] dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-[#ECE8DE] dark:hover:bg-zinc-700 transition cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
@@ -450,14 +450,14 @@ export const ComboForm: React.FC<ComboFormProps> = ({
         </div>
 
         {/* Pricing Summary & Combo Price */}
-        <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-100 dark:border-zinc-800 space-y-3">
+        <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-[#E5DFD3] dark:border-zinc-800 space-y-3">
           {/* Regular Sum Display */}
           <div className="flex items-center justify-between text-xs">
             <span className="text-zinc-500 font-medium flex items-center gap-1.5">
               <Tag className="w-3.5 h-3.5" />
               Suma precio regular:
             </span>
-            <span className="font-extrabold text-zinc-800 dark:text-zinc-200">
+            <span className="font-extrabold text-[#1A1A1A] dark:text-zinc-200">
               S/ {regularTotal.toFixed(2)}
             </span>
           </div>
@@ -472,7 +472,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                 <button
                   type="button"
                   onClick={handleResetPriceToRegular}
-                  className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold hover:underline cursor-pointer"
+                  className="text-[10px] text-[#874800] dark:text-[#F39200] font-bold hover:underline cursor-pointer"
                 >
                   Usar precio regular
                 </button>
@@ -488,7 +488,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
                 setComboPrice(e.target.value)
                 setIsPriceManuallyEdited(true)
               }}
-              className="bg-white dark:bg-zinc-900 text-xs py-2.5 rounded-xl font-bold text-zinc-900 dark:text-zinc-100"
+              className="bg-white dark:bg-zinc-900 text-xs py-2.5 rounded-xl font-bold text-zinc-900 dark:text-zinc-100 border-[#E5DFD3]"
             />
           </div>
 
@@ -496,7 +496,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
           {savings > 0 && (
             <div className="flex items-center justify-between p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs animate-in fade-in duration-150">
               <span className="font-bold flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[#059669] dark:text-emerald-400" />
                 Ahorro del cliente:
               </span>
               <span className="font-black">
@@ -523,7 +523,7 @@ export const ComboForm: React.FC<ComboFormProps> = ({
             disabled={isSubmitting || items.length === 0}
             className={`${
               onCancel ? "flex-1" : "w-full"
-            } bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-3 rounded-xl gap-2 shadow-md shadow-indigo-600/20 cursor-pointer disabled:opacity-50`}
+            } bg-[#874800] hover:bg-[#6e3b00] text-white font-extrabold text-xs py-3 rounded-xl gap-2 shadow-md shadow-[#874800]/20 cursor-pointer disabled:opacity-50`}
           >
             <Boxes className="w-4 h-4" />
             <span>{isSubmitting ? "Guardando Combo..." : "Registrar Combo"}</span>

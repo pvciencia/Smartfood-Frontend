@@ -45,7 +45,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
   return (
     <div
       onClick={() => onViewReceipt(comanda)}
-      className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-purple-50/30 dark:hover:bg-purple-950/20 transition-all cursor-pointer group"
+      className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F39200]/5 dark:hover:bg-[#F39200]/10 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-3.5">
         {/* Table Badge Icon */}
@@ -53,7 +53,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
           className={`min-w-12 h-12 px-2.5 rounded-2xl flex flex-col items-center justify-center shrink-0 border transition-colors ${
             comanda.isGrouped
               ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300"
-              : "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 group-hover:border-purple-300 dark:group-hover:border-purple-800"
+              : "bg-[#F8F5EE] dark:bg-zinc-800 border-[#E5DFD3] dark:border-zinc-700 group-hover:border-[#F39200]/60 dark:group-hover:border-[#F39200]/60"
           }`}
         >
           <span className="text-[8px] font-bold text-zinc-400 uppercase">
@@ -99,7 +99,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
 
       <div className="flex items-center justify-between sm:justify-end gap-4 self-stretch sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-100 dark:border-zinc-800">
         <div className="text-left sm:text-right">
-          <span className="font-black text-lg text-purple-700 dark:text-purple-400 tracking-tight block">
+          <span className="font-black text-lg text-[#874800] dark:text-[#F39200] tracking-tight block">
             S/ {comanda.total.toFixed(2)}
           </span>
           {comanda.payment?.method === "efectivo" &&
@@ -118,7 +118,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
               e.stopPropagation()
               onViewReceipt(comanda)
             }}
-            className="gap-1.5 text-xs py-1 h-9 rounded-xl font-bold cursor-pointer border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="gap-1.5 text-xs py-1 h-9 rounded-xl font-bold cursor-pointer border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Detalles</span>
@@ -130,7 +130,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
               e.stopPropagation()
               onReprint(comanda)
             }}
-            className="bg-[#160B29] hover:bg-[#251345] text-white gap-1.5 text-xs py-1 h-9 rounded-xl font-bold shadow-xs cursor-pointer"
+            className="bg-[#1A1A1A] hover:bg-black text-white gap-1.5 text-xs py-1 h-9 rounded-xl font-bold shadow-xs cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" /> Reimprimir
           </Button>

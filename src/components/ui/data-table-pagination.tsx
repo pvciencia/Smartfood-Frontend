@@ -51,7 +51,7 @@ export const DataTablePagination: React.FC<DataTablePaginationProps> = ({
               onPageSizeChange(Number(e.target.value))
               onPageChange(1)
             }}
-            className="px-2 py-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs font-extrabold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer"
+            className="px-2.5 py-1 bg-white dark:bg-zinc-800 border border-[#E5DFD3] dark:border-zinc-700 rounded-lg text-xs font-extrabold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#F39200] cursor-pointer"
           >
             {pageSizeOptions.map((option) => (
               <option key={option} value={option}>

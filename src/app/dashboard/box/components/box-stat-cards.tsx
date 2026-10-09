@@ -27,8 +27,8 @@ export const BoxStatCards: React.FC<BoxStatCardsProps> = ({ history }) => {
       count: history.length,
       unit: "ventas",
       icon: DollarSign,
-      color: "text-purple-600 dark:text-purple-400",
-      bg: "bg-purple-500/10",
+      color: "text-[#874800] dark:text-[#F39200]",
+      bg: "bg-[#F39200]/15 dark:bg-[#F39200]/20",
     },
     {
       label: "Efectivo",
@@ -45,8 +45,8 @@ export const BoxStatCards: React.FC<BoxStatCardsProps> = ({ history }) => {
       count: countByMethod("yape"),
       unit: "transacciones",
       icon: Smartphone,
-      color: "text-indigo-600 dark:text-indigo-400",
-      bg: "bg-indigo-500/10",
+      color: "text-purple-600 dark:text-purple-400",
+      bg: "bg-purple-500/10",
     },
     {
       label: "Plin",

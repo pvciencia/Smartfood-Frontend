@@ -236,8 +236,8 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
       <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
         {/* If it's a Combo, show info badge */}
         {product.isCombo && (
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-900 dark:text-purple-300 text-xs font-bold">
-            <Boxes className="w-4 h-4 text-purple-600" />
+          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#874800]/15 border border-[#874800]/30 text-[#874800] dark:text-[#F39200] text-xs font-bold">
+            <Boxes className="w-4 h-4 text-[#874800] dark:text-[#F39200]" />
             <span>Edición de Combo</span>
           </div>
         )}
@@ -253,6 +253,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
             placeholder="Nombre del producto"
             required
             autoFocus
+            className="border-[#E5DFD3]"
           />
         </div>
 
@@ -284,6 +285,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
               onChange={(e) => setPrice(e.target.value)}
               placeholder="0.00"
               required
+              className="border-[#E5DFD3]"
             />
           </div>
 
@@ -299,6 +301,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
                 placeholder="0"
+                className="border-[#E5DFD3]"
               />
             </div>
           )}
@@ -306,7 +309,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
 
         {/* Dish Type Selection for Daily Special / Dish Categories */}
         {isDishCategory && !product.isCombo && (
-          <div className="space-y-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="space-y-3 pt-2 border-t border-[#E5DFD3] dark:border-zinc-800">
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 Tipo de Plato
@@ -317,11 +320,11 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                   onClick={() => setDishType("ENTRADA")}
                   className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
                     dishType === "ENTRADA"
-                      ? "bg-amber-500/10 border-amber-500/40 text-amber-900 dark:text-amber-300 shadow-xs"
-                      : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                      ? "bg-[#F39200]/15 border-[#F39200] text-[#874800] dark:text-[#F39200] shadow-xs"
+                      : "border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/50"
                   }`}
                 >
-                  <Soup className="w-4 h-4 text-amber-600" />
+                  <Soup className="w-4 h-4 text-[#F39200]" />
                   Entrada
                 </button>
                 <button
@@ -329,11 +332,11 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                   onClick={() => setDishType("FONDO")}
                   className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
                     dishType === "FONDO"
-                      ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-900 dark:text-emerald-300 shadow-xs"
-                      : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                      ? "bg-[#059669]/15 border-[#059669] text-[#059669] dark:text-emerald-300 shadow-xs"
+                      : "border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/50"
                   }`}
                 >
-                  <Utensils className="w-4 h-4 text-emerald-600" />
+                  <Utensils className="w-4 h-4 text-[#059669]" />
                   Plato de Fondo
                 </button>
               </div>
@@ -351,11 +354,11 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                     onClick={() => setDailyShift("almuerzo")}
                     className={`p-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                       dailyShift === "almuerzo"
-                        ? "bg-purple-500/10 border-purple-500/40 text-purple-900 dark:text-purple-300 shadow-xs"
-                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                        ? "bg-[#F39200]/15 border-[#F39200] text-[#874800] dark:text-[#F39200] shadow-xs"
+                        : "border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/50"
                     }`}
                   >
-                    <Sun className="w-3.5 h-3.5 text-amber-500" />
+                    <Sun className="w-3.5 h-3.5 text-[#F39200]" />
                     Almuerzo
                   </button>
                   <button
@@ -363,11 +366,11 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                     onClick={() => setDailyShift("cena")}
                     className={`p-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                       dailyShift === "cena"
-                        ? "bg-purple-500/10 border-purple-500/40 text-purple-900 dark:text-purple-300 shadow-xs"
-                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                        ? "bg-[#F39200]/15 border-[#F39200] text-[#874800] dark:text-[#F39200] shadow-xs"
+                        : "border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/50"
                     }`}
                   >
-                    <Moon className="w-3.5 h-3.5 text-indigo-500" />
+                    <Moon className="w-3.5 h-3.5 text-zinc-500" />
                     Cena
                   </button>
                   <button
@@ -375,11 +378,11 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                     onClick={() => setDailyShift("ambos")}
                     className={`p-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                       dailyShift === "ambos"
-                        ? "bg-purple-500/10 border-purple-500/40 text-purple-900 dark:text-purple-300 shadow-xs"
-                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                        ? "bg-[#F39200]/15 border-[#F39200] text-[#874800] dark:text-[#F39200] shadow-xs"
+                        : "border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800/50"
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#F39200]" />
                     Ambos
                   </button>
                 </div>
@@ -390,10 +393,10 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
 
         {/* ================= CONTENIDO DEL COMBO (SI ES COMBO) ================= */}
         {product.isCombo && (
-          <div className="space-y-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="space-y-3 pt-2 border-t border-[#E5DFD3] dark:border-zinc-800">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
-                <Boxes className="w-4 h-4 text-purple-600" />
+                <Boxes className="w-4 h-4 text-[#874800] dark:text-[#F39200]" />
                 Contenido del Combo ({comboItems.length} producto{comboItems.length === 1 ? "" : "s"})
               </Label>
               <span className="text-[11px] font-bold text-zinc-500">
@@ -403,7 +406,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
 
             {/* List of current items in combo */}
             {comboItems.length === 0 ? (
-              <div className="p-4 text-center border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl text-xs text-zinc-400">
+              <div className="p-4 text-center border-2 border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-2xl text-xs text-zinc-400">
                 El combo debe tener al menos un producto. Agrega productos abajo.
               </div>
             ) : (
@@ -411,7 +414,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                 {comboItems.map((item) => (
                   <div
                     key={item.productId}
-                    className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/60 flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-xl border border-[#E5DFD3] dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/60 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0 flex-1">
                       <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 block truncate">
@@ -426,7 +429,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUpdateQuantity(item.productId, -1)}
-                        className="w-6 h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-zinc-300 cursor-pointer text-xs"
+                        className="w-6 h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-[#ECE8DE] cursor-pointer text-xs"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -436,7 +439,7 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUpdateQuantity(item.productId, 1)}
-                        className="w-6 h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-zinc-300 cursor-pointer text-xs"
+                        className="w-6 h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-[#ECE8DE] cursor-pointer text-xs"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -469,12 +472,12 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                   }}
                   onFocus={() => setIsSearchOpen(true)}
                   placeholder="Buscar producto para agregar..."
-                  className="pl-8 text-xs h-8 bg-zinc-50 dark:bg-zinc-800/80 rounded-xl"
+                  className="pl-8 text-xs h-8 bg-zinc-50 dark:bg-zinc-800/80 rounded-xl border-[#E5DFD3]"
                 />
               </div>
 
               {isSearchOpen && (
-                <div className="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl z-50 p-1 max-h-48 overflow-y-auto">
+                <div className="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl shadow-xl z-50 p-1 max-h-48 overflow-y-auto">
                   {filteredProducts.length === 0 ? (
                     <div className="p-3 text-center text-xs text-zinc-400">
                       No se encontraron productos.
@@ -485,12 +488,12 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
                         key={p.id}
                         type="button"
                         onClick={() => handleAddProductToCombo(p)}
-                        className="w-full flex items-center justify-between p-2 text-xs rounded-xl hover:bg-purple-50 dark:hover:bg-purple-950/40 text-left cursor-pointer transition-colors"
+                        className="w-full flex items-center justify-between p-2 text-xs rounded-xl hover:bg-[#F8F5EE] dark:hover:bg-zinc-800 text-left cursor-pointer transition-colors"
                       >
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100 truncate pr-2">
+                        <span className="font-bold text-[#1A1A1A] dark:text-zinc-100 truncate pr-2">
                           {p.name}
                         </span>
-                        <span className="font-black text-purple-700 dark:text-purple-400 shrink-0">
+                        <span className="font-black text-[#874800] dark:text-[#F39200] shrink-0">
                           S/ {(Number(p.price) || 0).toFixed(2)}
                         </span>
                       </button>
@@ -502,15 +505,15 @@ export const EditProductDialog: React.FC<EditProductDialogProps> = ({
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-          <Button type="button" variant="outline" size="sm" onClick={onClose} className="cursor-pointer">
+        <div className="flex justify-end gap-2 pt-3 border-t border-[#E5DFD3] dark:border-zinc-800">
+          <Button type="button" variant="outline" size="sm" onClick={onClose} className="cursor-pointer border-[#E5DFD3]">
             Cancelar
           </Button>
           <Button
             type="submit"
             size="sm"
             disabled={product.isCombo && comboItems.length === 0}
-            className="bg-purple-600 hover:bg-purple-700 text-white font-bold cursor-pointer"
+            className="bg-[#F39200] hover:bg-[#D97706] text-white font-bold cursor-pointer"
           >
             Guardar Cambios
           </Button>

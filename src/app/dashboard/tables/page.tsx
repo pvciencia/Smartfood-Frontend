@@ -156,14 +156,14 @@ export default function TablesPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateNewFloor}
-            className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl max-w-md w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+            className="bg-white dark:bg-[#1A1A1A] border border-[#E5DFD3] dark:border-[#262626] p-6 rounded-3xl max-w-md w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
           >
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-[#262626] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/80 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74] flex items-center justify-center font-bold">
                   <Layers className="w-5 h-5" />
                 </div>
-                <h3 className="font-extrabold text-zinc-900 dark:text-zinc-100 text-base">
+                <h3 className="font-extrabold text-[#1A1A1A] dark:text-[#F8F5EE] text-base">
                   Crear Nuevo Piso / Nivel
                 </h3>
               </div>
@@ -185,7 +185,7 @@ export default function TablesPage() {
                 placeholder="Ej. Piso 2, Terraza, VIP..."
                 value={newFloorName}
                 onChange={(e) => setNewFloorName(e.target.value)}
-                className="w-full px-4 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500"
+                className="w-full px-4 py-2.5 bg-[#FAF8F3] dark:bg-zinc-800/80 border border-[#E5DFD3] dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#F39200] focus:ring-2 focus:ring-[#F39200]/20"
                 autoFocus
               />
             </div>
@@ -194,13 +194,13 @@ export default function TablesPage() {
               <button
                 type="button"
                 onClick={() => setIsAddFloorOpen(false)}
-                className="px-4 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white rounded-xl shadow-md shadow-purple-600/30 transition-all cursor-pointer"
+                className="px-5 py-2.5 text-xs font-extrabold bg-[#F39200] hover:bg-[#D97706] text-white rounded-xl shadow-md shadow-[#F39200]/25 transition-all cursor-pointer"
               >
                 Crear Piso
               </button>
@@ -214,14 +214,14 @@ export default function TablesPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateNewTable}
-            className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl max-w-md w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+            className="bg-white dark:bg-[#1A1A1A] border border-[#E5DFD3] dark:border-[#262626] p-6 rounded-3xl max-w-md w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
           >
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-[#262626] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/80 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74] flex items-center justify-center font-bold">
                   <Plus className="w-5 h-5" />
                 </div>
-                <h3 className="font-extrabold text-zinc-900 dark:text-zinc-100 text-base">
+                <h3 className="font-extrabold text-[#1A1A1A] dark:text-[#F8F5EE] text-base">
                   Agregar Nueva Mesa
                 </h3>
               </div>
@@ -244,7 +244,7 @@ export default function TablesPage() {
                   placeholder="Ej. Mesa 9, M-12, Barra 1..."
                   value={newTableLabel}
                   onChange={(e) => setNewTableLabel(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500"
+                  className="w-full px-4 py-2.5 bg-[#FAF8F3] dark:bg-zinc-800/80 border border-[#E5DFD3] dark:border-zinc-700 rounded-xl text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#F39200] focus:ring-2 focus:ring-[#F39200]/20"
                   autoFocus
                 />
               </div>
@@ -262,7 +262,7 @@ export default function TablesPage() {
                     value={targetFloorId}
                     onChange={(val) => setTargetFloorId(Number(val))}
                     placeholder="Selecciona el piso..."
-                    variant="purple"
+                    variant="primary"
                   />
                 </div>
               )}
@@ -272,13 +272,13 @@ export default function TablesPage() {
               <button
                 type="button"
                 onClick={() => setIsAddTableOpen(false)}
-                className="px-4 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white rounded-xl shadow-md shadow-purple-600/30 transition-all cursor-pointer"
+                className="px-5 py-2.5 text-xs font-extrabold bg-[#F39200] hover:bg-[#D97706] text-white rounded-xl shadow-md shadow-[#F39200]/25 transition-all cursor-pointer"
               >
                 Crear Mesa
               </button>

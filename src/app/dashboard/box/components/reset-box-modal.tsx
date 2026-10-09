@@ -55,7 +55,7 @@ export const ResetBoxModal: React.FC<ResetBoxModalProps> = ({
         {/* Current State Info */}
         <div className="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 flex items-center justify-between text-xs font-semibold">
           <span className="text-zinc-600 dark:text-zinc-400">Total a archivar en caja:</span>
-          <span className="text-sm font-black text-purple-700 dark:text-purple-300">
+          <span className="text-sm font-black text-[#874800] dark:text-[#F39200]">
             S/ {currentTotal.toFixed(2)} ({currentOrdersCount} {currentOrdersCount === 1 ? "venta" : "ventas"})
           </span>
         </div>
@@ -63,7 +63,7 @@ export const ResetBoxModal: React.FC<ResetBoxModalProps> = ({
         {/* Feature Explanations */}
         <div className="space-y-2.5 pt-1">
           <div className="flex items-start gap-2.5 text-xs text-zinc-600 dark:text-zinc-400">
-            <Archive className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+            <Archive className="w-4 h-4 text-[#874800] dark:text-[#F39200] shrink-0 mt-0.5" />
             <div>
               <strong className="text-zinc-900 dark:text-zinc-200">Respaldo Oculto Guardado:</strong>{" "}
               Toda la información se preserva oculta en la base de datos para futuros cambios, reportes y auditorías.

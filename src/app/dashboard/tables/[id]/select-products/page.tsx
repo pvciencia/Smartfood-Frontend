@@ -183,7 +183,7 @@ export default function SelectProductsPage() {
               </h1>
               <TableStatusBadge status={table.status} />
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-[#F39200]/15 text-[#874800] dark:bg-[#F39200]/20 dark:text-[#FDBA74] border border-[#F39200]/30">
                 <PlusCircle className="w-3.5 h-3.5" />
                 Creando Ronda {nextRoundNum}
               </span>
@@ -201,7 +201,7 @@ export default function SelectProductsPage() {
                 </span>
               )}
               {existingRounds.length > 0 && (
-                <span className="text-purple-700 dark:text-purple-400 font-semibold">
+                <span className="text-[#874800] dark:text-[#FDBA74] font-semibold">
                   • {existingRounds.length} {existingRounds.length === 1 ? "ronda anterior" : "rondas anteriores"}
                 </span>
               )}
@@ -245,10 +245,10 @@ export default function SelectProductsPage() {
           <button
             type="button"
             onClick={() => setMobileTab("order")}
-            className="w-full py-3.5 px-5 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-extrabold text-sm shadow-xl shadow-purple-600/30 flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full py-3.5 px-5 bg-[#F39200] hover:bg-[#D97706] text-white rounded-2xl font-extrabold text-sm shadow-xl shadow-[#F39200]/30 flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-xl bg-white text-purple-700 font-black text-xs flex items-center justify-center">
+              <div className="w-7 h-7 rounded-xl bg-white text-[#874800] font-black text-xs flex items-center justify-center">
                 {draftCount}
               </div>
               <span>Ver pedido agregado</span>

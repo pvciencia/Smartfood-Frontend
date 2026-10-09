@@ -56,8 +56,10 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
         toast.success(`Categoría "${newCategoryName.trim()}" creada exitosamente`)
         setNewCategoryName("")
         await fetchCatalog(token)
-        return
+      } else {
+        toast.error("No se pudo crear la categoría en el servidor.")
       }
+      return
     }
 
     const success = addCategory(newCategoryName.trim())
@@ -207,10 +209,10 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
   return (
     <div className={containerClasses}>
       {showHeader && (
-        <div className="border-b border-zinc-100 dark:border-zinc-800 pb-3 space-y-3">
+        <div className="border-b border-[#E5DFD3] dark:border-zinc-800 pb-3 space-y-3">
           <div>
-            <h2 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <Tag className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+            <h2 className="text-base font-extrabold text-[#1A1A1A] dark:text-zinc-100 flex items-center gap-2">
+              <Tag className="w-5 h-5 text-[#F39200]" />
               Gestión de Categorías
             </h2>
             <p className="text-xs text-zinc-500 mt-0.5 font-medium">
@@ -225,12 +227,12 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
               placeholder="Nueva categoría..."
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
-              className="text-xs py-2 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex-1"
+              className="text-xs py-2 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex-1 border-[#E5DFD3]"
             />
             <Button
               type="submit"
               size="sm"
-              className="gap-1 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shrink-0 rounded-xl cursor-pointer"
+              className="gap-1 bg-[#F39200] hover:bg-[#D97706] text-white font-bold text-xs shrink-0 rounded-xl cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Crear
@@ -246,13 +248,13 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
             placeholder="Nombre de la nueva categoría..."
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            className="text-xs py-2 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex-1"
+            className="text-xs py-2 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex-1 border-[#E5DFD3]"
             autoFocus={isModal}
           />
           <Button
             type="submit"
             size="sm"
-            className="gap-1 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shrink-0 rounded-xl cursor-pointer"
+            className="gap-1 bg-[#F39200] hover:bg-[#D97706] text-white font-bold text-xs shrink-0 rounded-xl cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Crear
@@ -270,7 +272,7 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
           return (
             <div
               key={cat}
-              className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 flex items-center justify-between gap-3 text-xs transition-all hover:border-zinc-300 dark:hover:border-zinc-700"
+              className="p-3 rounded-2xl border border-[#E5DFD3] dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 flex items-center justify-between gap-3 text-xs transition-all hover:border-[#F39200]/40"
             >
               {isCurrentEditing ? (
                 <div className="flex items-center gap-2 flex-1 mr-2">
@@ -282,7 +284,7 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
                       if (e.key === "Enter") handleSaveRename(catEntity.id)
                       if (e.key === "Escape") cancelEditing()
                     }}
-                    className="text-xs py-1 h-8 bg-white dark:bg-zinc-900 rounded-lg flex-1"
+                    className="text-xs py-1 h-8 bg-white dark:bg-zinc-900 rounded-lg flex-1 border-[#E5DFD3]"
                     autoFocus
                     disabled={isUpdating}
                   />
@@ -307,13 +309,13 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
                 </div>
               ) : (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-extrabold truncate text-zinc-900 dark:text-zinc-100">{cat}</span>
+                  <span className="font-extrabold truncate text-[#1A1A1A] dark:text-zinc-100">{cat}</span>
                 </div>
               )}
 
               {!isCurrentEditing && (
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-500 shrink-0">
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#ECE8DE] dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-700 font-bold text-zinc-600 shrink-0">
                     {itemCount} {itemCount === 1 ? "producto" : "productos"}
                   </span>
 
@@ -322,7 +324,7 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => startEditing(cat)}
-                      className="p-1.5 text-zinc-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/40 rounded-lg transition-colors cursor-pointer"
+                      className="p-1.5 text-zinc-400 hover:text-[#F39200] hover:bg-[#F39200]/10 rounded-lg transition-colors cursor-pointer"
                       title={`Renombrar categoría ${cat}`}
                     >
                       <Edit2 className="w-4 h-4" />
@@ -348,33 +350,33 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
       {/* MODAL: Opciones cuando la categoría contiene productos */}
       {deleteStep === "HAS_PRODUCTS" && deleteTarget && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center shrink-0 shadow-xs">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-extrabold text-zinc-900 dark:text-zinc-100 text-base">
+                <h3 className="font-extrabold text-[#1A1A1A] dark:text-zinc-100 text-base">
                   Eliminar &quot;{deleteTarget.name}&quot;
                 </h3>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-                  Esta categoría tiene <strong className="text-zinc-900 dark:text-zinc-100">{deleteTarget.count} productos</strong> asociados. ¿Qué deseas hacer con ellos?
+                  Esta categoría tiene <strong className="text-[#1A1A1A] dark:text-zinc-100">{deleteTarget.count} productos</strong> asociados. ¿Qué deseas hacer con ellos?
                 </p>
               </div>
             </div>
 
             {/* OPCIÓN 1: Reasignar a otra categoría */}
             {otherCategories.length > 0 && (
-              <div className="p-4 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-100 dark:border-purple-900/40 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-purple-950 dark:text-purple-300">
-                  <ArrowRightLeft className="w-4 h-4 text-purple-600" />
+              <div className="p-4 rounded-2xl bg-[#F8F5EE] dark:bg-zinc-800/50 border border-[#E5DFD3] dark:border-zinc-700 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#874800] dark:text-[#F39200]">
+                  <ArrowRightLeft className="w-4 h-4 text-[#F39200]" />
                   Opción 1: Mover productos a otra categoría
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={reassignTargetId}
                     onChange={(e) => setReassignTargetId(Number(e.target.value))}
-                    className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs rounded-xl px-3 py-2 text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="flex-1 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-700 text-xs rounded-xl px-3 py-2 text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-[#F39200]"
                   >
                     {otherCategories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -386,7 +388,7 @@ export const CategoryManager: React.FC<CategoryManagerProps> = ({
                     type="button"
                     disabled={isDeleting || !reassignTargetId}
                     onClick={handleReassignAndDelete}
-                    className="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl px-3 py-2 cursor-pointer shadow-xs shrink-0 flex items-center gap-1.5"
+                    className="bg-[#F39200] hover:bg-[#D97706] text-white text-xs font-bold rounded-xl px-3 py-2 cursor-pointer shadow-xs shrink-0 flex items-center gap-1.5"
                   >
                     {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Mover y Borrar"}
                   </Button>

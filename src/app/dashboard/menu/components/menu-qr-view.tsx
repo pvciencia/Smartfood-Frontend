@@ -18,7 +18,7 @@ interface MenuQrViewProps {
 export const MenuQrView: React.FC<MenuQrViewProps> = ({ onBack }) => {
   const [permanentUrl, setPermanentUrl] = useState("")
   const [badgeText, setBadgeText] = useState("CARTA EN PDF")
-  const [titleText, setTitleText] = useState("LA CHICHARRONERÍA")
+  const [titleText, setTitleText] = useState("Restaurante Anticuchería Matías")
   const [subtitleText, setSubtitleText] = useState("Escanea para abrir la carta digital")
 
   // Modal State
@@ -202,15 +202,15 @@ export const MenuQrView: React.FC<MenuQrViewProps> = ({ onBack }) => {
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Top Bar */}
       <div className="flex items-center justify-between">
-        <Button variant="outline" size="sm" onClick={onBack} className="gap-1.5 cursor-pointer">
+        <Button variant="outline" size="sm" onClick={onBack} className="gap-1.5 cursor-pointer border-[#E5DFD3]">
           <ArrowLeft className="w-4 h-4" /> Volver a la Carta
         </Button>
-        <Badge variant="purple" className="font-bold flex items-center gap-1">
+        <Badge variant="primary" className="font-bold flex items-center gap-1">
           <Sparkles className="w-3 h-3" /> QR PDF Permanente
         </Badge>
       </div>
 
-      <Card className="text-center p-6 sm:p-8 space-y-6 shadow-xl border-2 border-purple-100 dark:border-purple-950">
+      <Card className="text-center p-6 sm:p-8 space-y-6 shadow-sm border border-[#E5DFD3] dark:border-zinc-800">
         <CardHeader className="p-0 space-y-2">
           <CardTitle className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
             Código QR de la Carta en PDF
@@ -311,7 +311,7 @@ export const MenuQrView: React.FC<MenuQrViewProps> = ({ onBack }) => {
               id="title-text"
               value={formTitle}
               onChange={(e) => setFormTitle(e.target.value)}
-              placeholder="Ej: LA CHICHARRONERÍA"
+              placeholder="Ej: Restaurante Anticuchería Matías"
               required
             />
           </div>

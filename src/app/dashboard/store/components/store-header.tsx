@@ -45,13 +45,13 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
           onClick={onOpenAddCategoryModal}
           className="rounded-xl font-bold text-xs gap-2 border-zinc-200 dark:border-zinc-800"
         >
-          <FolderPlus className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <FolderPlus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Nueva Categoría</span>
         </Button>
 
         <Button
           onClick={onOpenAddModal}
-          className="bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs gap-2 shadow-md shadow-purple-600/20"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs gap-2 shadow-md shadow-emerald-600/20"
         >
           <Plus className="w-4 h-4" />
           <span>Nuevo Insumo</span>

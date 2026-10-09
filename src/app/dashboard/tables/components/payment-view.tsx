@@ -395,8 +395,8 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
             {/* Ticket Header */}
             <div className="text-center border-b border-dashed border-zinc-200 dark:border-zinc-800 pb-4 space-y-1">
-              <span className="text-xs font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 block">
-                LA CHICHARRONERIA
+              <span className="text-xs font-black uppercase tracking-widest text-[#874800] dark:text-[#F39200] block">
+                RESTAURANTE ANTICUCHERÍA MATÍAS
               </span>
               <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100">
                 NOTA DE VENTA
@@ -413,7 +413,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               {completedSummary.lines.map((l, i) => (
                 <div key={i} className="flex justify-between items-center text-xs py-1 border-b border-zinc-100 dark:border-zinc-800/60">
                   <div className="flex items-center gap-2">
-                    <span className="font-extrabold text-purple-600 dark:text-purple-400">
+                    <span className="font-extrabold text-[#874800] dark:text-[#F39200]">
                       {l.quantity} X
                     </span>
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
@@ -428,7 +428,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
             </div>
 
             {/* Financial Summary & Breakdown of All Payments */}
-            <div className="bg-zinc-50 dark:bg-zinc-800/60 p-4 rounded-2xl space-y-3 border border-zinc-100 dark:border-zinc-800 text-xs">
+            <div className="bg-[#F8F5EE] dark:bg-zinc-800/60 p-4 rounded-2xl space-y-3 border border-[#E5DFD3] dark:border-zinc-800 text-xs">
               <div className="flex justify-between items-center text-base font-black text-zinc-900 dark:text-zinc-100 border-b border-zinc-200 dark:border-zinc-700 pb-2">
                 <span>TOTAL PAGADO:</span>
                 <span className="text-emerald-600 dark:text-emerald-400">
@@ -458,7 +458,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                             {isMultiPayment ? `Pago ${idx + 1} (${pMethod}):` : pMethod}
                           </span>
                         </div>
-                        <span className="font-black text-purple-700 dark:text-purple-300">
+                        <span className="font-black text-[#874800] dark:text-[#F39200]">
                           S/ {p.amount.toFixed(2)}
                         </span>
                       </div>
@@ -483,10 +483,8 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
             </div>
 
             {/* Footer Brand Info */}
-            <div className="text-center text-[10px] text-zinc-400 space-y-0.5 pt-1">
-              <p className="font-bold text-zinc-600 dark:text-zinc-300">¡GRACIAS POR SU PREFERENCIA!</p>
-              <p>Created by CodeLabs</p>
-              <p className="text-purple-600 dark:text-purple-400 font-medium">https://codelabs-solutions.com</p>
+            <div className="text-center text-[11px] text-zinc-500 font-medium space-y-0.5 pt-1">
+              <p>Restaurante Anticuchería Matías, gracias por su preferencia</p>
             </div>
 
             {/* Action Buttons */}
@@ -496,14 +494,14 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 onClick={handleReprint}
                 className="py-3 px-4 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer active:scale-95"
               >
-                <Printer className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <Printer className="w-4 h-4 text-[#874800] dark:text-[#F39200]" />
                 <span>Imprimir Comprobante</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => router.push("/dashboard/tables")}
-                className="py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-purple-600/30 cursor-pointer active:scale-95"
+                className="py-3 px-4 rounded-xl bg-[#F39200] hover:bg-[#D97706] text-white font-black text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-[#F39200]/25 cursor-pointer active:scale-95"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Volver a Mesas</span>
@@ -568,7 +566,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               <h1 className="text-xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
                 Cobro y Cierre de Mesa
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#ECE8DE] text-[#874800] dark:bg-amber-950/60 dark:text-amber-300 border border-[#E5DFD3] dark:border-amber-900/40">
                 Mesa {table.label}
               </span>
               {completedPayments.length > 0 && (
@@ -597,13 +595,13 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-3 bg-purple-50 dark:bg-purple-950/40 px-4 py-2 rounded-2xl border border-purple-200 dark:border-purple-900/60 shadow-xs">
-            <Receipt className="w-5 h-5 text-purple-600 dark:text-purple-400 shrink-0" />
+          <div className="flex items-center gap-3 bg-[#F8F5EE] dark:bg-zinc-800/60 px-4 py-2 rounded-2xl border border-[#E5DFD3] dark:border-zinc-700/60 shadow-xs">
+            <Receipt className="w-5 h-5 text-[#F39200] shrink-0" />
             <div>
-              <span className="text-[9px] uppercase font-black text-purple-600 dark:text-purple-400 block tracking-wider">
+              <span className="text-[9px] uppercase font-black text-[#874800] dark:text-[#F39200] block tracking-wider">
                 SALDO PENDIENTE
               </span>
-              <span className="text-lg font-black text-purple-700 dark:text-purple-300">
+              <span className="text-lg font-black text-[#874800] dark:text-[#F39200]">
                 S/ {remainingBalance.toFixed(2)}
               </span>
             </div>
@@ -618,7 +616,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-purple-600" />
+                <Layers className="w-4 h-4 text-[#F39200]" />
                 <h2 className="font-extrabold text-sm text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
                   Detalle del Pedido
                 </h2>
@@ -638,7 +636,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-6 h-6 rounded-xl bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 font-extrabold text-[11px] flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-xl bg-[#ECE8DE] text-[#874800] dark:bg-amber-950 dark:text-amber-300 font-extrabold text-[11px] flex items-center justify-center shrink-0">
                           {line.qty}x
                         </span>
                         <div className="truncate">
@@ -647,7 +645,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                               {line.name}
                             </p>
                             {line.isMenu && (
-                              <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+                              <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950 text-[#874800] dark:text-amber-300">
                                 Menú
                               </span>
                             )}
@@ -743,18 +741,19 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-between text-sm font-black text-purple-700 dark:text-purple-300 p-3 bg-purple-50 dark:bg-purple-950/40 rounded-2xl border border-purple-200 dark:border-purple-900/60">
+            <div className="flex items-center justify-between text-sm font-black text-[#874800] dark:text-[#F39200] p-3 bg-[#F8F5EE] dark:bg-zinc-800/60 rounded-2xl border border-[#E5DFD3] dark:border-zinc-700/60">
               <span>SALDO A PAGAR:</span>
               <span>S/ {remainingBalance.toFixed(2)}</span>
             </div>
 
-            {/* Split Button Actions */}
+            {/* Split Button Actions - Deshabilitado / Oculto */}
+            {/*
             <div className="space-y-1.5">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setIsSplitDialogOpen(true)}
-                className="w-full py-2.5 rounded-2xl text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800 hover:bg-purple-50 dark:hover:bg-purple-950/40 text-xs font-extrabold gap-2 cursor-pointer"
+                className="w-full py-2.5 rounded-2xl text-[#874800] dark:text-amber-300 border-[#E5DFD3] dark:border-zinc-700 hover:bg-[#F8F5EE] dark:hover:bg-zinc-800 text-xs font-extrabold gap-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Dividir Pago / Cobro Parcial</span>
@@ -764,22 +763,23 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSplitTargetAmount(null)}
-                  className="w-full text-center text-[11px] font-bold text-zinc-500 hover:text-purple-600 dark:hover:text-purple-400 flex items-center justify-center gap-1 cursor-pointer pt-1"
+                  className="w-full text-center text-[11px] font-bold text-zinc-500 hover:text-[#874800] dark:hover:text-[#F39200] flex items-center justify-center gap-1 cursor-pointer pt-1"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Cobrar Saldo Completo (S/ {remainingBalance.toFixed(2)})</span>
                 </button>
               )}
             </div>
+            */}
           </div>
         </div>
 
         {/* Right Column: Payment Method Selection & Actions */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-6">
           {/* Banner of Current Payment Target */}
-          <div className="bg-purple-600 text-white rounded-3xl p-5 shadow-lg shadow-purple-600/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-[#874800] dark:bg-[#6b3900] text-white rounded-3xl p-5 shadow-lg shadow-[#874800]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-purple-200 block">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-200 block">
                 {isPartialPayment
                   ? `COBRO PARCIAL #${completedPayments.length + 1}`
                   : completedPayments.length > 0
@@ -792,8 +792,8 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
             </div>
 
             {isPartialPayment && (
-              <div className="bg-purple-700/80 px-3.5 py-2 rounded-2xl border border-purple-400/40 text-right text-xs">
-                <span className="text-[10px] text-purple-200 block font-semibold">
+              <div className="bg-[#6b3900]/80 px-3.5 py-2 rounded-2xl border border-amber-400/30 text-right text-xs">
+                <span className="text-[10px] text-amber-200 block font-semibold">
                   Quedará saldo pendiente:
                 </span>
                 <span className="font-black text-sm">
@@ -817,7 +817,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                     type="button"
                     onClick={() => setSelectedMethod(method)}
                     className={`py-3.5 px-4 rounded-2xl border flex flex-col sm:flex-row items-center justify-center gap-2 font-black text-xs transition-all cursor-pointer ${isSelected
-                      ? "bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-600/20 scale-[1.02]"
+                      ? "bg-[#874800] text-white border-[#874800] shadow-md shadow-[#874800]/20 scale-[1.02]"
                       : "bg-zinc-50 dark:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100"
                       }`}
                   >
@@ -840,7 +840,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               <div className="flex flex-col md:flex-row items-center md:items-start gap-6 border-b border-zinc-100 dark:border-zinc-800 pb-6">
                 <div className="flex flex-col items-center gap-2 shrink-0">
                   <div className="relative p-3 bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-700 shadow-sm">
-                    <span className="absolute -top-2.5 left-4 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-purple-600 text-white">
+                    <span className="absolute -top-2.5 left-4 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#874800] text-white">
                       {selectedMethod}
                     </span>
                     <Image
@@ -851,7 +851,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                       className="rounded-2xl object-contain"
                     />
                   </div>
-                  <span className="text-sm font-black text-purple-700 dark:text-purple-300 mt-1">
+                  <span className="text-sm font-black text-[#874800] dark:text-[#F39200] mt-1">
                     Monto: S/ {currentPaymentAmount.toFixed(2)}
                   </span>
                 </div>
@@ -867,10 +867,10 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               </div>
 
               {/* Dotted Upload Card */}
-              <div className="border-2 border-dashed border-purple-200 dark:border-purple-900/60 rounded-3xl p-6 sm:p-8 bg-purple-50/30 dark:bg-purple-950/10 space-y-5 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto shadow-xs">
+              <div className="border-2 border-dashed border-[#E5DFD3] dark:border-zinc-700 rounded-3xl p-6 sm:p-8 bg-[#F8F5EE]/40 dark:bg-zinc-800/30 space-y-5 text-center">
+                <div className="w-14 h-14 rounded-2xl bg-[#ECE8DE] dark:bg-zinc-800 text-[#874800] dark:text-[#F39200] flex items-center justify-center mx-auto shadow-xs">
                   {isOcrProcessing ? (
-                    <Loader2 className="w-7 h-7 animate-spin text-purple-600" />
+                    <Loader2 className="w-7 h-7 animate-spin text-[#F39200]" />
                   ) : (
                     <Camera className="w-7 h-7" />
                   )}
@@ -887,7 +887,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
 
                 {/* Uploaded Voucher Preview */}
                 {voucherPreview && (
-                  <div className="p-4 bg-white dark:bg-zinc-900 rounded-2xl border border-purple-300 dark:border-purple-800 flex items-center justify-between gap-4 text-left max-w-md mx-auto shadow-xs">
+                  <div className="p-4 bg-white dark:bg-zinc-900 rounded-2xl border border-emerald-300 dark:border-emerald-800 flex items-center justify-between gap-4 text-left max-w-md mx-auto shadow-xs">
                     <div className="flex items-center gap-3 min-w-0">
                       <CheckCircle2 className="w-6 h-6 text-emerald-500 shrink-0" />
                       <div className="truncate">
@@ -919,7 +919,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                   <Button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs py-3 px-5 rounded-2xl gap-2 shadow-md shadow-purple-600/20 cursor-pointer"
+                    className="bg-[#874800] hover:bg-[#6b3900] text-white font-extrabold text-xs py-3 px-5 rounded-2xl gap-2 shadow-md shadow-[#874800]/20 cursor-pointer"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Tomar Fotografía (Cámara)</span>
@@ -929,7 +929,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                     type="button"
                     variant="outline"
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-purple-300 dark:border-purple-800 hover:bg-purple-100/50 text-purple-700 dark:text-purple-300 font-extrabold text-xs py-3 px-5 rounded-2xl gap-2 cursor-pointer"
+                    className="border-[#E5DFD3] dark:border-zinc-700 hover:bg-[#F8F5EE] dark:hover:bg-zinc-800 text-[#874800] dark:text-amber-300 font-extrabold text-xs py-3 px-5 rounded-2xl gap-2 cursor-pointer"
                   >
                     <ImageIcon className="w-4 h-4" />
                     <span>Galería / Archivo</span>
@@ -939,8 +939,8 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
 
               {/* Extracted Yape Metadata Card */}
               {ocrExtracted && (
-                <div className="p-3 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900/60 rounded-2xl flex items-center gap-2 text-xs font-bold text-purple-700 dark:text-purple-300">
-                  <Sparkles className="w-4 h-4 text-purple-600 shrink-0" />
+                <div className="p-3 bg-[#F8F5EE] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700 rounded-2xl flex items-center gap-2 text-xs font-bold text-[#874800] dark:text-[#F39200]">
+                  <Sparkles className="w-4 h-4 text-[#F39200] shrink-0" />
                   <span>Datos reconocidos automáticamente por OCR (Puedes editar si lo deseas)</span>
                 </div>
               )}
@@ -950,7 +950,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 {/* 1. Nro. de Operación */}
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
-                    <Hash className="w-3.5 h-3.5 text-purple-600" />
+                    <Hash className="w-3.5 h-3.5 text-[#F39200]" />
                     Nro. de Operación
                   </label>
                   <Input
@@ -966,7 +966,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 {selectedMethod === "yape" && (
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
-                      <Lock className="w-3.5 h-3.5 text-purple-600" />
+                      <Lock className="w-3.5 h-3.5 text-[#F39200]" />
                       Código de Seguridad
                     </label>
                     <Input
@@ -982,7 +982,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 {/* 3. Fecha / Hora de Operación */}
                 <div className={`space-y-1.5 ${selectedMethod === "yape" ? "sm:col-span-2" : "sm:col-span-1"}`}>
                   <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-purple-600" />
+                    <Calendar className="w-3.5 h-3.5 text-[#F39200]" />
                     Fecha / Hora de Operación
                   </label>
                   <Input
@@ -1060,9 +1060,9 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                   type="checkbox"
                   checked={shouldPrint}
                   onChange={(e) => setShouldPrint(e.target.checked)}
-                  className="w-4 h-4 rounded-md accent-purple-600 cursor-pointer"
+                  className="w-4 h-4 rounded-md accent-[#F39200] cursor-pointer"
                 />
-                <Printer className="w-4.5 h-4.5 text-purple-600" />
+                <Printer className="w-4.5 h-4.5 text-[#F39200]" />
                 <span>Imprimir comprobante al confirmar cierre</span>
               </label>
             )}
@@ -1074,7 +1074,7 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
               className={`w-full py-4 h-14 text-white font-extrabold text-base rounded-2xl shadow-lg gap-2.5 cursor-pointer transition-all active:scale-[0.99] ${
                 isPartialPayment
                   ? "bg-amber-600 hover:bg-amber-700 shadow-amber-600/30"
-                  : "bg-purple-600 hover:bg-purple-700 shadow-purple-600/30"
+                  : "bg-[#F39200] hover:bg-[#D97706] shadow-[#F39200]/25"
               }`}
             >
               {isSubmitting ? (

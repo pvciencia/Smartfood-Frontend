@@ -185,8 +185,8 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
           {/* Ticket Card */}
           <div className="bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/80 rounded-2xl p-4 space-y-3">
             <div className="text-center border-b border-dashed border-zinc-200 dark:border-zinc-700 pb-3 space-y-0.5">
-              <span className="text-[11px] font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 block">
-                LA CHICHARRONERIA
+              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block">
+                RESTAURANTE ANTICUCHERÍA MATÍAS
               </span>
               <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
                 NOTA DE VENTA
@@ -201,7 +201,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
               {completedSummary.lines.map((l, i) => (
                 <div key={i} className="flex justify-between items-center py-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-extrabold text-purple-600 dark:text-purple-400">
+                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
                       {l.quantity} X
                     </span>
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
@@ -248,11 +248,9 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
               )}
             </div>
 
-            {/* CodeLabs footer */}
-            <div className="text-center text-[9px] text-zinc-400 pt-2 border-t border-dashed border-zinc-200 dark:border-zinc-700 space-y-0.5">
-              <p className="font-bold text-zinc-600 dark:text-zinc-300">¡GRACIAS POR SU PREFERENCIA!</p>
-              <p>Created by CodeLabs</p>
-              <p className="text-purple-600 dark:text-purple-400 font-medium">https://codelabs-solutions.com</p>
+            {/* Footer */}
+            <div className="text-center text-[10px] text-zinc-500 font-medium pt-2 border-t border-dashed border-zinc-200 dark:border-zinc-700 space-y-0.5">
+              <p>Restaurante Anticuchería Matías, gracias por su preferencia</p>
             </div>
           </div>
 
@@ -264,14 +262,14 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
               onClick={handleReprint}
               className="rounded-xl text-xs font-bold gap-1.5 shadow-2xs"
             >
-              <Printer className="w-4 h-4 text-purple-600" />
+              <Printer className="w-4 h-4 text-emerald-600" />
               <span>Reimprimir</span>
             </Button>
 
             <Button
               type="button"
               onClick={handleResetAndClose}
-              className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold gap-1.5 shadow-md shadow-purple-600/30"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold gap-1.5 shadow-md shadow-emerald-600/30"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Nueva Venta</span>
@@ -291,7 +289,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Receipt className="w-4 h-4" />
             </div>
             <div>
@@ -314,16 +312,16 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
         </div>
 
         {/* Total Badge */}
-        <div className="p-4 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900/60 rounded-2xl flex items-center justify-between">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] uppercase font-black text-purple-600 dark:text-purple-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-black text-emerald-600 dark:text-emerald-400 tracking-wider block">
               TOTAL A COBRAR
             </span>
-            <span className="text-2xl font-black text-purple-700 dark:text-purple-300">
+            <span className="text-2xl font-black text-emerald-700 dark:text-emerald-300">
               S/ {totalAmount.toFixed(2)}
             </span>
           </div>
-          <span className="px-3 py-1 bg-white dark:bg-zinc-900 text-purple-700 dark:text-purple-300 rounded-full text-xs font-black shadow-2xs">
+          <span className="px-3 py-1 bg-white dark:bg-zinc-900 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-black shadow-2xs">
             {items.reduce((s, i) => s + i.qty, 0)} u.
           </span>
         </div>
@@ -350,7 +348,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
                   onClick={() => setMethod(m.id as any)}
                   className={`p-3 rounded-2xl border text-xs font-bold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                     isSelected
-                      ? "border-purple-600 bg-purple-50/80 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 shadow-sm"
+                      ? "border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shadow-sm"
                       : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   }`}
                 >
@@ -402,7 +400,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
                     key={amt}
                     type="button"
                     onClick={() => setReceivedAmount(amt.toFixed(2))}
-                    className="py-3 px-2 sm:px-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-2xl text-base sm:text-lg font-medium whitespace-nowrap text-zinc-900 dark:text-zinc-100 hover:border-purple-500 hover:bg-purple-50/50 dark:hover:bg-purple-950/40 hover:text-purple-700 dark:hover:text-purple-300 transition-all cursor-pointer text-center shadow-xs active:scale-95 flex items-center justify-center"
+                    className="py-3 px-2 sm:px-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-2xl text-base sm:text-lg font-medium whitespace-nowrap text-zinc-900 dark:text-zinc-100 hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all cursor-pointer text-center shadow-xs active:scale-95 flex items-center justify-center"
                   >
                     S/ {amt.toFixed(2)}
                   </button>
@@ -426,7 +424,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-purple-600 text-white inline-block">
+                <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-600 text-white inline-block">
                   QR {method === "yape" ? "Yape" : "Plin"}
                 </span>
                 <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
@@ -459,9 +457,9 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
             type="checkbox"
             checked={shouldPrint}
             onChange={(e) => setShouldPrint(e.target.checked)}
-            className="w-4 h-4 rounded-md accent-purple-600 cursor-pointer"
+            className="w-4 h-4 rounded-md accent-emerald-600 cursor-pointer"
           />
-          <Printer className="w-4 h-4 text-purple-600" />
+          <Printer className="w-4 h-4 text-emerald-600" />
           <span>Imprimir comprobante al confirmar</span>
         </label>
 
@@ -480,7 +478,7 @@ export const PosCheckoutModal: React.FC<PosCheckoutModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={handleConfirm}
-            className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-black gap-2 shadow-lg shadow-purple-600/30 px-5 py-2.5"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black gap-2 shadow-lg shadow-emerald-600/30 px-5 py-2.5"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>{isSubmitting ? "Procesando..." : `Confirmar Cobro · S/ ${totalAmount.toFixed(2)}`}</span>

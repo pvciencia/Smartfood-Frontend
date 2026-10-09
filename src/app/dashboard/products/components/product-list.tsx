@@ -288,8 +288,8 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                 type="button"
                 onClick={() => setSelectedCategory(catStr)}
                 className={`px-8.5 py-4.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected
-                  ? "bg-purple-600 text-white shadow-xs shadow-purple-600/30"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 border border-transparent"
+                  ? "bg-[#F39200] text-white shadow-xs shadow-[#F39200]/30"
+                  : "bg-zinc-100 text-zinc-600 hover:bg-[#ECE8DE] dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 border border-transparent"
                   }`}
               >
                 {label} <span className="opacity-70 text-[10px]">({count})</span>
@@ -302,7 +302,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
             <button
               type="button"
               onClick={onManageCategories}
-              className="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/50 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ml-1"
+              className="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-[#F39200]/15 hover:bg-[#F39200]/25 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#F39200] border border-[#F39200]/30 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ml-1"
               title="Gestionar categorías de productos"
             >
               <Tag className="w-3.5 h-3.5" />
@@ -319,7 +319,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
             placeholder="Buscar producto..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 text-xs bg-zinc-50 dark:bg-zinc-800/80 rounded-xl"
+            className="pl-9 text-xs bg-zinc-50 dark:bg-zinc-800/80 rounded-xl border-[#E5DFD3]"
           />
         </div>
       </div>
@@ -330,7 +330,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
           No se encontraron productos registrados.
         </div>
       ) : (
-        <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+        <div className="divide-y divide-[#E5DFD3] dark:divide-zinc-800">
           {paginatedProducts.map((prod) => {
             const catNameStr =
               typeof prod.category === "string"
@@ -342,7 +342,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
             return (
               <div
                 key={prod.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30 px-3 rounded-2xl transition-all"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8F5EE] dark:hover:bg-zinc-800/30 px-3 rounded-2xl transition-all"
               >
                 {/* Product Info */}
                 <div className="flex items-center gap-3">
@@ -354,7 +354,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                       className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs ${prod.isDailySpecial
                         ? "bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/60 dark:hover:bg-amber-800/80 text-amber-700 dark:text-amber-300 border border-amber-300/80 dark:border-amber-700"
                         : prod.isDailyExtra
-                          ? "bg-orange-100 hover:bg-orange-200 dark:bg-orange-950/70 dark:hover:bg-orange-900/80 text-orange-700 dark:text-orange-300 border border-orange-300/80 dark:border-orange-700"
+                          ? "bg-[#F39200]/20 hover:bg-[#F39200]/30 text-[#874800] dark:text-[#F39200] border border-[#F39200]/40"
                           : "bg-zinc-100 hover:bg-amber-50 dark:bg-zinc-800 dark:hover:bg-amber-950/40 text-zinc-400 hover:text-amber-600 border border-zinc-200/80 dark:border-zinc-700"
                         }`}
                       title={
@@ -370,17 +370,17 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                       }
                     >
                       {prod.isDailySpecial ? (
-                        <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
+                        <Star className="w-5 h-5 fill-[#F39200] text-[#F39200]" />
                       ) : prod.isDailyExtra ? (
-                        <Diamond className="w-5 h-5 fill-orange-500 text-orange-500" />
+                        <Diamond className="w-5 h-5 fill-[#F39200] text-[#F39200]" />
                       ) : (
-                        <Star className="w-5 h-5 text-zinc-400 hover:text-amber-500" />
+                        <Star className="w-5 h-5 text-zinc-400 hover:text-[#F39200]" />
                       )}
                     </button>
                   ) : (
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#F39200] border border-[#F39200]/30">
                       {isComboProd ? (
-                        <Boxes className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                        <Boxes className="w-5 h-5 text-[#874800] dark:text-[#F39200]" />
                       ) : (
                         <UtensilsCrossed className="w-5 h-5 text-zinc-400" />
                       )}
@@ -389,18 +389,18 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
 
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-base">
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-zinc-100 text-base">
                         {prod.name}
                       </h3>
-                      <span className="px-2.5 py-1 rounded-lg text-base font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                      <span className="px-2.5 py-1 rounded-lg text-base font-bold bg-[#ECE8DE] dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                         <Tag className="w-4 h-4 text-zinc-400" />
                         {catNameStr}
                       </span>
 
                       {/* Combo permanent badge */}
                       {isComboProd && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 flex items-center gap-1">
-                          <Boxes className="w-3 h-3 text-purple-600 dark:text-purple-400" />
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F39200]/15 dark:bg-[#F39200]/25 text-[#874800] dark:text-[#F39200] border border-[#F39200]/30 flex items-center gap-1">
+                          <Boxes className="w-3 h-3 text-[#874800] dark:text-[#F39200]" />
                           Combo Carta
                         </span>
                       )}
@@ -409,17 +409,17 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                       {hasStarControl && (
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1 ${prod.isDailySpecial
-                            ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60"
+                            ? "bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#F39200] border border-[#F39200]/30"
                             : prod.isDailyExtra
-                              ? "bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-900/60"
-                              : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-700"
+                              ? "bg-[#874800]/15 dark:bg-[#874800]/20 text-[#874800] dark:text-[#F39200] border border-[#874800]/30"
+                              : "bg-[#ECE8DE] dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border border-[#E5DFD3] dark:border-zinc-700"
                             }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${prod.isDailySpecial
-                              ? "bg-amber-500"
+                              ? "bg-[#F39200]"
                               : prod.isDailyExtra
-                                ? "bg-orange-500"
+                                ? "bg-[#874800]"
                                 : "bg-zinc-400"
                               }`}
                           />
@@ -435,8 +435,8 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                 </div>
 
                 {/* Price & Actions */}
-                <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-100 dark:border-zinc-800">
-                  <span className="font-black text-purple-700 dark:text-purple-400 text-base">
+                <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E5DFD3] dark:border-zinc-800">
+                  <span className="font-black text-[#874800] dark:text-[#F39200] text-base">
                     S/ {(Number(prod.price) || 0).toFixed(2)}
                   </span>
 
@@ -445,7 +445,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onManageCategories }) 
                     <button
                       type="button"
                       onClick={() => setEditingProduct(prod)}
-                      className="p-2 rounded-xl text-zinc-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/30 transition-all cursor-pointer"
+                      className="p-2 rounded-xl text-zinc-400 hover:text-[#F39200] hover:bg-[#F39200]/10 transition-all cursor-pointer"
                       title="Editar producto"
                     >
                       <Edit3 className="w-4 h-4" />

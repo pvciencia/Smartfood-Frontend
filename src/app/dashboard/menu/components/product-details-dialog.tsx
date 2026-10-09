@@ -81,16 +81,16 @@ export const ProductDetailsDialog: React.FC<ProductDetailsDialogProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 space-y-1">
+          <div className="p-3.5 rounded-xl border border-[#E5DFD3] dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 space-y-1">
             <span className="text-zinc-400 font-bold uppercase text-[10px] block">Turno Asignado</span>
             <div className="flex items-center gap-1 font-bold text-zinc-800 dark:text-zinc-200">
               {isCena ? (
-                <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-black">
-                  <Moon className="w-3.5 h-3.5 text-indigo-500" /> Cena
+                <span className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 font-black">
+                  <Moon className="w-3.5 h-3.5 text-zinc-500" /> Cena
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-black">
-                  <Sun className="w-3.5 h-3.5 text-amber-500" /> Almuerzo
+                <span className="inline-flex items-center gap-1 text-[#F39200] font-black">
+                  <Sun className="w-3.5 h-3.5 text-[#F39200]" /> Almuerzo
                 </span>
               )}
             </div>
@@ -98,13 +98,13 @@ export const ProductDetailsDialog: React.FC<ProductDetailsDialogProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex justify-end gap-2 pt-3 border-t border-[#E5DFD3] dark:border-zinc-800">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
-            className="cursor-pointer"
+            className="cursor-pointer border-[#E5DFD3]"
           >
             Cerrar
           </Button>
@@ -116,7 +116,7 @@ export const ProductDetailsDialog: React.FC<ProductDetailsDialogProps> = ({
                 onClose()
                 onEdit(product)
               }}
-              className="bg-purple-600 hover:bg-purple-700 text-white font-bold cursor-pointer"
+              className="bg-[#F39200] hover:bg-[#D97706] text-white font-bold cursor-pointer"
             >
               Editar Plato
             </Button>

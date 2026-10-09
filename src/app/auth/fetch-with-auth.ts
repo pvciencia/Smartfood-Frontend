@@ -76,7 +76,12 @@ export async function fetchWithAuth(
     }
 
     return await res.json()
-  } catch (error) {
+  } catch (error: any) {
+    if (error?.name === "TypeError" && error?.message?.toLowerCase().includes("failed to fetch")) {
+      const friendlyErr = new Error("No se pudo conectar con el servidor backend (puerto 4000). Asegúrate de que el backend esté iniciado.")
+      console.error("[fetchWithAuth Error]:", friendlyErr.message, { url })
+      throw friendlyErr
+    }
     throw error
   }
 }

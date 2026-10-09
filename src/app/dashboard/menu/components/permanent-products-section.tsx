@@ -86,12 +86,12 @@ export const PermanentProductsSection: React.FC<
   const paginatedProducts = filtered.slice(startIndex, startIndex + pageSize)
 
   return (
-    <Card className="space-y-4 shadow-xs border-zinc-200 dark:border-zinc-800">
+    <Card className="space-y-4 shadow-xs border-[#E5DFD3] dark:border-zinc-800">
       <CardHeader className="pb-0 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <CardTitle className="text-lg font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <Utensils className="w-5 h-5 text-purple-600" />
+            <CardTitle className="text-lg font-extrabold text-[#1A1A1A] dark:text-zinc-100 flex items-center gap-2">
+              <Utensils className="w-5 h-5 text-[#F39200]" />
               Carta Permanente
             </CardTitle>
             <p className="text-xs text-zinc-500 mt-0.5 font-medium">
@@ -106,7 +106,7 @@ export const PermanentProductsSection: React.FC<
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar plato en la carta..."
-                className="pl-8 text-xs py-2 h-9 bg-zinc-50 dark:bg-zinc-800/80 rounded-xl"
+                className="pl-8 text-xs py-2 h-9 bg-zinc-50 dark:bg-zinc-800/80 rounded-xl border-[#E5DFD3]"
               />
             </div>
           </div>
@@ -133,8 +133,8 @@ export const PermanentProductsSection: React.FC<
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
-                    : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400"
+                    ? "bg-[#1A1A1A] text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
+                    : "bg-white text-zinc-600 border border-[#E5DFD3] hover:bg-[#ECE8DE] dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400"
                   }`}
               >
                 {cat} <span className="opacity-60 text-[10px]">({count})</span>
@@ -145,7 +145,7 @@ export const PermanentProductsSection: React.FC<
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="divide-y divide-zinc-100 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900">
+        <div className="divide-y divide-[#E5DFD3] dark:divide-zinc-800 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900">
           {paginatedProducts.length === 0 ? (
             <div className="p-10 text-center text-sm font-semibold text-zinc-400">
               No se encontraron platos en esta categoría de la carta permanente.
@@ -162,10 +162,10 @@ export const PermanentProductsSection: React.FC<
               return (
                 <div
                   key={p.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/60 dark:hover:bg-zinc-800/40 transition-colors"
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8F5EE] dark:hover:bg-zinc-800/40 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#F39200]/15 dark:bg-[#F39200]/25 text-[#874800] dark:text-[#F39200] flex items-center justify-center font-bold text-xs shrink-0">
                       <Tag className="w-4 h-4" />
                     </div>
 
@@ -200,7 +200,7 @@ export const PermanentProductsSection: React.FC<
                   </div>
 
                   <div className="flex items-center gap-4 self-end sm:self-center">
-                    <span className="font-black text-purple-700 dark:text-purple-400 text-sm">
+                    <span className="font-black text-[#874800] dark:text-[#F39200] text-sm">
                       S/ {(Number(p.price) || 0).toFixed(2)}
                     </span>
                   </div>

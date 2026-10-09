@@ -158,7 +158,7 @@ export default function BoxPage() {
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
               Control de Caja y Facturación
             </h1>
-            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECE8DE] text-[#874800] dark:bg-amber-950/50 dark:text-amber-300 border border-[#E5DFD3] dark:border-amber-900/40">
               <Clock className="w-3 h-3" />
               Auto-vaciado a medianoche (12:00 AM)
             </span>

@@ -70,7 +70,7 @@ export const BodegaCategoryModal: React.FC<BodegaCategoryModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <FolderPlus className="w-4 h-4" />
             </div>
             <div>
@@ -104,7 +104,7 @@ export const BodegaCategoryModal: React.FC<BodegaCategoryModalProps> = ({
           <Button
             type="submit"
             disabled={isSubmitting || !newCatName.trim()}
-            className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shrink-0"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shrink-0 shadow-md shadow-emerald-600/20"
           >
             <Plus className="w-4 h-4 mr-1" />
             {isSubmitting ? "..." : "Crear"}
@@ -129,7 +129,7 @@ export const BodegaCategoryModal: React.FC<BodegaCategoryModalProps> = ({
                   className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800"
                 >
                   <div className="flex items-center gap-2">
-                    <Tag className="w-3.5 h-3.5 text-purple-600" />
+                    <Tag className="w-3.5 h-3.5 text-emerald-600" />
                     <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                       {cat.name}
                     </span>

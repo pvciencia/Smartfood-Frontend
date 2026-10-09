@@ -155,7 +155,7 @@ export default function StorePosPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight flex items-center gap-2">
-            <ShoppingCart className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            <ShoppingCart className="w-6 h-6 text-[#059669] dark:text-emerald-400" />
             <span>Punto de Venta de Bodega (Mostrador)</span>
           </h1>
           <p className="text-xs text-zinc-500 font-medium">
@@ -168,7 +168,7 @@ export default function StorePosPage() {
             type="button"
             variant="outline"
             onClick={clearCart}
-            className="rounded-xl border-zinc-200 dark:border-zinc-800 text-xs font-bold gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+            className="rounded-xl border-[#E5DFD3] dark:border-zinc-800 text-xs font-bold gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Limpiar Venta</span>
@@ -188,7 +188,7 @@ export default function StorePosPage() {
               placeholder="Buscar producto de bodega para vender..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 pr-4 py-2.5 bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 rounded-2xl text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-2xs placeholder:text-zinc-400 w-full"
+              className="pl-10 pr-4 py-2.5 bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-800 rounded-2xl text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-2xs placeholder:text-zinc-400 w-full"
             />
           </div>
 
@@ -199,8 +199,8 @@ export default function StorePosPage() {
               onClick={() => setSelectedCategory("all")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                 selectedCategory === "all"
-                  ? "bg-purple-600 text-white shadow-sm shadow-purple-600/20"
-                  : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                  ? "bg-[#059669] text-white shadow-sm shadow-[#059669]/20"
+                  : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-[#E5DFD3] dark:border-zinc-800 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800"
               }`}
             >
               Todos ({bodegaProducts.length})
@@ -217,8 +217,8 @@ export default function StorePosPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     isSelected
-                      ? "bg-purple-600 text-white shadow-sm shadow-purple-600/20"
-                      : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                      ? "bg-[#059669] text-white shadow-sm shadow-[#059669]/20"
+                      : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-[#E5DFD3] dark:border-zinc-800 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800"
                   }`}
                 >
                   {cat} ({count})
@@ -229,7 +229,7 @@ export default function StorePosPage() {
 
           {/* Touch-Friendly Products Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-zinc-900 rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800 space-y-2">
+            <div className="text-center py-20 bg-white dark:bg-zinc-900 rounded-3xl border border-dashed border-[#E5DFD3] dark:border-zinc-800 space-y-2">
               <AlertCircle className="w-8 h-8 text-zinc-400 mx-auto" />
               <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                 No hay productos disponibles en esta categoría.
@@ -254,16 +254,16 @@ export default function StorePosPage() {
                     className={`relative p-3.5 sm:p-4 rounded-3xl border text-left transition-all flex flex-col justify-between h-36 select-none ${
                       isOutOfStock
                         ? "opacity-50 bg-zinc-100 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-800 cursor-not-allowed"
-                        : "bg-white dark:bg-zinc-900 border-zinc-200/90 dark:border-zinc-800 hover:border-purple-500 hover:shadow-md hover:shadow-purple-600/10 cursor-pointer active:scale-[0.97]"
+                        : "bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-800 hover:border-[#059669] hover:shadow-md cursor-pointer active:scale-[0.97]"
                     }`}
                   >
                     {/* Badge Category & Cart Indicator */}
                     <div className="flex items-center justify-between gap-1 w-full">
-                      <span className="text-[10px] font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full truncate">
+                      <span className="text-[10px] font-bold text-zinc-600 bg-[#ECE8DE] dark:bg-zinc-800 px-2 py-0.5 rounded-full truncate">
                         {prod.category}
                       </span>
                       {cartQty > 0 && (
-                        <span className="w-5 h-5 rounded-full bg-purple-600 text-white font-black text-[10px] flex items-center justify-center shrink-0 shadow-sm animate-in zoom-in-50">
+                        <span className="w-5 h-5 rounded-full bg-[#059669] text-white font-black text-[10px] flex items-center justify-center shrink-0 shadow-sm animate-in zoom-in-50">
                           {cartQty}
                         </span>
                       )}
@@ -275,8 +275,8 @@ export default function StorePosPage() {
                     </p>
 
                     {/* Price & Stock info */}
-                    <div className="flex items-center justify-between w-full pt-1 border-t border-zinc-100 dark:border-zinc-800/60">
-                      <span className="font-black text-sm text-purple-700 dark:text-purple-400">
+                    <div className="flex items-center justify-between w-full pt-1 border-t border-[#E5DFD3] dark:border-zinc-800/60">
+                      <span className="font-black text-sm text-[#059669] dark:text-emerald-400">
                         S/ {(Number(prod.price) || 0).toFixed(2)}
                       </span>
                       <span
@@ -300,17 +300,17 @@ export default function StorePosPage() {
 
         {/* RIGHT: Cart / Order Sidebar (Desktop lg:col-span-4) */}
         <div className="hidden lg:block lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between h-[calc(100vh-180px)] sticky top-6">
+          <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between h-[calc(100vh-180px)] sticky top-6">
             {/* Cart Header */}
             <div className="space-y-3 flex-1 flex flex-col min-h-0">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E5DFD3] dark:border-zinc-800">
                 <div className="flex items-center gap-2">
-                  <ShoppingCart className="w-4 h-4 text-purple-600" />
-                  <h3 className="font-extrabold text-sm text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
+                  <ShoppingCart className="w-4 h-4 text-[#059669]" />
+                  <h3 className="font-extrabold text-sm text-[#1A1A1A] dark:text-zinc-100 uppercase tracking-wider">
                     Venta en Curso
                   </h3>
                 </div>
-                <span className="text-xs font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-zinc-600 bg-[#ECE8DE] dark:bg-zinc-800 px-2.5 py-0.5 rounded-full">
                   {totalItemsCount} {totalItemsCount === 1 ? "ítem" : "ítems"}
                 </span>
               </div>
@@ -327,13 +327,13 @@ export default function StorePosPage() {
                   cart.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800/80 space-y-1.5"
+                      className="p-3 rounded-2xl bg-[#F8F5EE] dark:bg-zinc-800/50 border border-[#E5DFD3] dark:border-zinc-800/80 space-y-1.5"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="font-extrabold text-xs text-zinc-900 dark:text-zinc-100 line-clamp-1">
+                        <span className="font-extrabold text-xs text-[#1A1A1A] dark:text-zinc-100 line-clamp-1">
                           {item.name}
                         </span>
-                        <span className="font-black text-xs text-purple-700 dark:text-purple-400 shrink-0">
+                        <span className="font-black text-xs text-[#059669] dark:text-emerald-400 shrink-0">
                           S/ {(item.price * item.qty).toFixed(2)}
                         </span>
                       </div>
@@ -346,19 +346,19 @@ export default function StorePosPage() {
                           <button
                             type="button"
                             onClick={() => updateCartQty(item.id, -1)}
-                            className="w-6 h-6 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 transition-all cursor-pointer"
+                            className="w-6 h-6 rounded-lg bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 transition-all cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
 
-                          <span className="w-6 text-center font-black text-zinc-900 dark:text-zinc-100 text-xs">
+                          <span className="w-6 text-center font-black text-[#1A1A1A] dark:text-zinc-100 text-xs">
                             {item.qty}
                           </span>
 
                           <button
                             type="button"
                             onClick={() => updateCartQty(item.id, 1)}
-                            className="w-6 h-6 rounded-lg bg-purple-600 text-white flex items-center justify-center hover:bg-purple-700 transition-all cursor-pointer"
+                            className="w-6 h-6 rounded-lg bg-[#059669] text-white flex items-center justify-center hover:bg-[#047857] transition-all cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -379,12 +379,12 @@ export default function StorePosPage() {
             </div>
 
             {/* Cart Footer */}
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-3">
+            <div className="pt-4 border-t border-[#E5DFD3] dark:border-zinc-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
                   Total a Pagar
                 </span>
-                <span className="text-2xl font-black text-zinc-900 dark:text-zinc-100">
+                <span className="text-2xl font-black text-[#1A1A1A] dark:text-zinc-100">
                   S/ {totalAmount.toFixed(2)}
                 </span>
               </div>
@@ -393,7 +393,7 @@ export default function StorePosPage() {
                 type="button"
                 disabled={cart.length === 0}
                 onClick={() => setIsCheckoutOpen(true)}
-                className="w-full py-4 h-13 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-purple-600/30 gap-2 cursor-pointer transition-all active:scale-[0.98]"
+                className="w-full py-4 h-13 bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-[#059669]/30 gap-2 cursor-pointer transition-all active:scale-[0.98]"
               >
                 <span>Cobrar · S/ {totalAmount.toFixed(2)}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -409,7 +409,7 @@ export default function StorePosPage() {
           <button
             type="button"
             onClick={() => setIsCheckoutOpen(true)}
-            className="w-full bg-purple-600 hover:bg-purple-700 text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between font-black text-xs sm:text-sm active:scale-95 transition-all cursor-pointer"
+            className="w-full bg-[#059669] hover:bg-[#047857] text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between font-black text-xs sm:text-sm active:scale-95 transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">

@@ -22,7 +22,7 @@ export const CartaSheet: React.FC<CartaSheetProps> = ({
   dailySpecials,
   dailyMenuPrice = 15.0,
   categorizedMenu,
-  restaurantName = "LA CHICHARRONERÍA",
+  restaurantName = "Restaurante Anticuchería Matías",
 }) => {
   // Peru hour computation for automatic labeling
   const peruHour = (new Date().getUTCHours() - 5 + 24) % 24
@@ -342,13 +342,13 @@ export const CartaSheet: React.FC<CartaSheetProps> = ({
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-zinc-900/80 backdrop-blur-md border border-zinc-800 text-white shadow-lg text-xs font-black">
           {isLunchTime ? (
             <>
-              <Sun className="w-3.5 h-3.5 text-amber-400" />
-              <span className="text-amber-400">Turno: Almuerzo</span>
+              <Sun className="w-3.5 h-3.5 text-[#F39200]" />
+              <span className="text-[#F39200]">Turno: Almuerzo</span>
             </>
           ) : (
             <>
-              <Moon className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="text-indigo-400">Turno: Cena</span>
+              <Moon className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="text-zinc-300">Turno: Cena</span>
             </>
           )}
         </div>

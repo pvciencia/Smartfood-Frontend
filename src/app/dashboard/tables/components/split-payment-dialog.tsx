@@ -92,18 +92,18 @@ export const SplitPaymentDialog: React.FC<SplitPaymentDialogProps> = ({
           </div>
 
           <div>
-            <span className="text-[10px] uppercase font-bold text-purple-600 dark:text-purple-400 block">
+            <span className="text-[10px] uppercase font-bold text-[#874800] dark:text-[#F39200] block">
               Saldo Pendiente
             </span>
-            <span className="text-sm font-black text-purple-700 dark:text-purple-300">
+            <span className="text-sm font-black text-[#874800] dark:text-[#F39200]">
               S/ {remainingBalance.toFixed(2)}
             </span>
           </div>
 
           {alreadyPaid > 0 && (
-            <div className="col-span-2 pt-2 border-t border-zinc-200 dark:border-zinc-700 flex justify-between items-center text-[11px]">
+            <div className="col-span-2 pt-2 border-t border-[#E5DFD3] dark:border-zinc-700 flex justify-between items-center text-[11px]">
               <span className="text-zinc-500 font-medium">Ya cobrado previamente:</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="font-bold text-[#059669] dark:text-emerald-400">
                 S/ {alreadyPaid.toFixed(2)}
               </span>
             </div>
@@ -131,7 +131,7 @@ export const SplitPaymentDialog: React.FC<SplitPaymentDialogProps> = ({
                 setErrorMsg(null)
               }}
               placeholder="0.00"
-              className="pl-11 text-xl font-black h-13 bg-white dark:bg-zinc-900 border-purple-200 dark:border-purple-900 focus:border-purple-600 rounded-2xl"
+              className="pl-11 text-xl font-black h-13 bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-700 focus:border-[#F39200] focus:ring-[#F39200]/25 rounded-2xl"
             />
           </div>
           {errorMsg && (
@@ -143,11 +143,11 @@ export const SplitPaymentDialog: React.FC<SplitPaymentDialogProps> = ({
 
         {/* Balance After Preview */}
         {isValid && (
-          <div className="p-3 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900/60 rounded-2xl flex items-center justify-between text-xs font-medium">
+          <div className="p-3 bg-[#F8F5EE] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700 rounded-2xl flex items-center justify-between text-xs font-medium">
             <span className="text-zinc-600 dark:text-zinc-400">
               Quedará pendiente por cobrar:
             </span>
-            <span className="font-black text-purple-700 dark:text-purple-300">
+            <span className="font-black text-[#874800] dark:text-[#F39200]">
               S/ {afterBalance.toFixed(2)}
             </span>
           </div>
@@ -167,7 +167,7 @@ export const SplitPaymentDialog: React.FC<SplitPaymentDialogProps> = ({
           <Button
             type="submit"
             disabled={!isValid}
-            className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs h-11 rounded-xl shadow-md shadow-purple-600/20 gap-2 cursor-pointer transition-all"
+            className="bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs h-11 rounded-xl shadow-md shadow-[#F39200]/20 gap-2 cursor-pointer transition-all"
           >
             <span>Continuar</span>
             <ArrowRight className="w-4 h-4" />

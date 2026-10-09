@@ -109,7 +109,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             {comanda.lines.map((line) => (
               <div key={line.id} className="pt-2.5 first:pt-0 flex items-center justify-between text-xs font-semibold">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-black flex items-center justify-center text-[11px] shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-950 text-[#874800] dark:text-[#F39200] font-black flex items-center justify-center text-[11px] shrink-0">
                     {line.qty}x
                   </span>
                   <div>
@@ -133,7 +133,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             <span className="text-xs font-black uppercase tracking-wider text-zinc-400">
               TOTAL COBRADO
             </span>
-            <span className="text-2xl font-black text-purple-700 dark:text-purple-400 tracking-tight">
+            <span className="text-2xl font-black text-[#874800] dark:text-[#F39200] tracking-tight">
               S/ {comanda.total.toFixed(2)}
             </span>
           </div>
@@ -184,12 +184,12 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   >
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-1.5 font-extrabold text-zinc-900 dark:text-zinc-100">
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#ECE8DE] text-[#874800] dark:bg-amber-950 dark:text-amber-300">
                           Pago #{idx + 1}
                         </span>
                         <span>{pMethodUpper}</span>
                       </div>
-                      <span className="font-black text-purple-700 dark:text-purple-300 text-sm">
+                      <span className="font-black text-[#874800] dark:text-[#F39200] text-sm">
                         S/ {p.amount.toFixed(2)}
                       </span>
                     </div>
@@ -224,7 +224,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   {comanda.payment?.reference && (
                     <div className="p-2.5 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
-                      <Hash className="w-4 h-4 text-purple-600 shrink-0" />
+                      <Hash className="w-4 h-4 text-[#874800] dark:text-[#F39200] shrink-0" />
                       <div>
                         <span className="text-[10px] text-zinc-400 block font-bold">N° Operación</span>
                         <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -236,7 +236,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
 
                   {comanda.payment?.securityCode && (
                     <div className="p-2.5 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
-                      <Lock className="w-4 h-4 text-purple-600 shrink-0" />
+                      <Lock className="w-4 h-4 text-[#874800] dark:text-[#F39200] shrink-0" />
                       <div>
                         <span className="text-[10px] text-zinc-400 block font-bold">Cód. Seguridad</span>
                         <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -247,7 +247,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   )}
                   {comanda.payment?.operationDate && (
                     <div className="p-2.5 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs col-span-2">
-                      <Calendar className="w-4 h-4 text-purple-600 shrink-0" />
+                      <Calendar className="w-4 h-4 text-[#874800] dark:text-[#F39200] shrink-0" />
                       <div>
                         <span className="text-[10px] text-zinc-400 block font-bold">Fecha / Hora de Operación</span>
                         <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -277,7 +277,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           <Button
             type="button"
             onClick={() => onReprint(comanda)}
-            className="w-full bg-[#160B29] hover:bg-[#251345] text-white font-extrabold text-xs py-3 rounded-xl gap-2 cursor-pointer shadow-md shadow-[#160B29]/20"
+            className="w-full bg-[#1A1A1A] hover:bg-black text-white font-extrabold text-xs py-3 rounded-xl gap-2 cursor-pointer shadow-md shadow-[#1A1A1A]/20"
           >
             <Printer className="w-4 h-4" />
             <span>Reimprimir Comprobante de Pago</span>

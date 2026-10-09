@@ -15,7 +15,7 @@ interface CustomSelectProps {
   placeholder?: string
   className?: string
   disabled?: boolean
-  variant?: "purple" | "rose" | "emerald" | "indigo"
+  variant?: "primary" | "secondary" | "purple" | "rose" | "emerald" | "indigo" | "tertiary"
 }
 
 export const CustomSelect: React.FC<CustomSelectProps> = ({
@@ -25,7 +25,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   placeholder = "Seleccionar...",
   className = "",
   disabled = false,
-  variant = "purple",
+  variant = "primary",
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState("")
@@ -60,11 +60,29 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   )
 
   const variantStyles = {
+    primary: {
+      openTrigger: "border-[#F39200] ring-2 ring-[#F39200]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#F39200] dark:text-[#F39200]",
+      selectedItem: "bg-[#F39200]/10 text-[#874800] dark:text-[#FDBA74]",
+      checkIcon: "text-[#F39200]",
+    },
+    secondary: {
+      openTrigger: "border-[#059669] ring-2 ring-[#059669]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#059669]",
+      selectedItem: "bg-[#059669]/10 text-[#065F46] dark:text-[#34D399]",
+      checkIcon: "text-[#059669]",
+    },
+    tertiary: {
+      openTrigger: "border-[#1A1A1A] ring-2 ring-[#1A1A1A]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#1A1A1A] dark:text-zinc-100",
+      selectedItem: "bg-[#ECE8DE] text-[#1A1A1A] dark:bg-zinc-800 dark:text-zinc-100",
+      checkIcon: "text-[#1A1A1A] dark:text-zinc-100",
+    },
     purple: {
-      openTrigger: "border-purple-500 ring-2 ring-purple-500/20 bg-white dark:bg-zinc-900",
-      openChevron: "rotate-180 text-purple-600 dark:text-purple-400",
-      selectedItem: "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300",
-      checkIcon: "text-purple-600 dark:text-purple-400",
+      openTrigger: "border-[#F39200] ring-2 ring-[#F39200]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#F39200]",
+      selectedItem: "bg-[#F39200]/10 text-[#874800] dark:text-[#FDBA74]",
+      checkIcon: "text-[#F39200]",
     },
     rose: {
       openTrigger: "border-rose-500 ring-2 ring-rose-500/20 bg-white dark:bg-zinc-900",
@@ -73,20 +91,20 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       checkIcon: "text-rose-600 dark:text-rose-400",
     },
     emerald: {
-      openTrigger: "border-emerald-500 ring-2 ring-emerald-500/20 bg-white dark:bg-zinc-900",
-      openChevron: "rotate-180 text-emerald-600 dark:text-emerald-400",
-      selectedItem: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
-      checkIcon: "text-emerald-600 dark:text-emerald-400",
+      openTrigger: "border-[#059669] ring-2 ring-[#059669]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#059669]",
+      selectedItem: "bg-[#059669]/10 text-[#065F46] dark:text-[#34D399]",
+      checkIcon: "text-[#059669]",
     },
     indigo: {
-      openTrigger: "border-indigo-500 ring-2 ring-indigo-500/20 bg-white dark:bg-zinc-900",
-      openChevron: "rotate-180 text-indigo-600 dark:text-indigo-400",
-      selectedItem: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300",
-      checkIcon: "text-indigo-600 dark:text-indigo-400",
+      openTrigger: "border-[#F39200] ring-2 ring-[#F39200]/20 bg-white dark:bg-zinc-900",
+      openChevron: "rotate-180 text-[#F39200]",
+      selectedItem: "bg-[#F39200]/10 text-[#874800] dark:text-[#FDBA74]",
+      checkIcon: "text-[#F39200]",
     },
   }
 
-  const currentStyles = variantStyles[variant] || variantStyles.purple
+  const currentStyles = variantStyles[variant] || variantStyles.primary
 
   return (
     <div ref={containerRef} className={`relative w-full ${className}`}>

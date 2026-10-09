@@ -257,12 +257,12 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-1">
           {/* Left Column: Order Summary */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-zinc-800 pb-3">
                 <span className="text-xs font-black uppercase tracking-wider text-zinc-500">
                   Resumen del Pedido
                 </span>
-                <span className="text-xs font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold bg-[#F39200]/20 dark:bg-[#F39200]/30 text-[#874800] dark:text-[#F39200] px-2.5 py-0.5 rounded-full">
                   {totalItemCount} {totalItemCount === 1 ? "Item" : "Items"}
                 </span>
               </div>
@@ -277,18 +277,18 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                   mergedLines.map((line) => (
                     <div
                       key={line.id}
-                      className="text-xs p-2 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors space-y-1"
+                      className="text-xs p-2 rounded-xl hover:bg-[#F8F5EE] dark:hover:bg-zinc-800/50 transition-colors space-y-1"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="font-black text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded-md text-[11px]">
+                          <span className="font-black text-[#874800] dark:text-[#F39200] bg-[#F39200]/15 dark:bg-[#F39200]/25 px-2 py-0.5 rounded-md text-[11px]">
                             {line.qty}x
                           </span>
                           <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate">
                             {line.name}
                           </span>
                           {line.isMenu && (
-                            <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+                            <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-[#ECE8DE] dark:bg-zinc-800 text-[#1A1A1A] dark:text-zinc-200">
                               Menú
                             </span>
                           )}
@@ -310,11 +310,11 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
               </div>
 
               {/* Total Box */}
-              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+              <div className="pt-4 border-t border-[#E5DFD3] dark:border-zinc-800 flex items-center justify-between">
                 <span className="text-xs font-black uppercase text-zinc-500 tracking-wider">
                   Total a Cobrar
                 </span>
-                <span className="text-2xl font-black text-purple-600 dark:text-purple-400">
+                <span className="text-2xl font-black text-[#874800] dark:text-[#F39200]">
                   S/ {totalAmount.toFixed(2)}
                 </span>
               </div>
@@ -324,7 +324,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
             <button
               type="button"
               onClick={() => toast.info("Función de División de Pedido activada. Puedes seleccionar montos parciales.")}
-              className="w-full py-3.5 px-4 rounded-3xl border-2 border-dashed border-purple-300 dark:border-purple-800/80 bg-purple-50/50 dark:bg-purple-950/20 text-purple-700 dark:text-purple-300 font-extrabold text-xs flex items-center justify-center gap-2 hover:bg-purple-100/60 dark:hover:bg-purple-900/30 transition-all cursor-pointer shadow-2xs"
+              className="w-full py-3.5 px-4 rounded-3xl border-2 border-dashed border-[#F39200]/40 dark:border-[#F39200]/30 bg-[#F39200]/10 dark:bg-[#F39200]/15 text-[#874800] dark:text-[#F39200] font-extrabold text-xs flex items-center justify-center gap-2 hover:bg-[#F39200]/20 transition-all cursor-pointer shadow-2xs"
             >
               <Plus className="w-4 h-4" />
               <span>Dividir Pedido / Cuentas Separadas</span>
@@ -344,7 +344,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                     id: "yape",
                     name: "Yape",
                     subtitle: "Digital QR",
-                    accent: "border-purple-600 bg-purple-50/40 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300",
+                    accent: "border-[#874800] bg-[#F39200]/15 text-[#874800] dark:bg-[#F39200]/20 dark:text-[#F39200]",
                   },
                   {
                     id: "plin",
@@ -356,7 +356,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                     id: "efectivo",
                     name: "Efectivo",
                     subtitle: "Billetes / Moneda",
-                    accent: "border-emerald-600 bg-emerald-50/40 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
+                    accent: "border-[#059669] bg-emerald-50/40 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300",
                   },
                 ].map((m) => {
                   const isSelected = selectedMethod === m.id
@@ -367,8 +367,8 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       onClick={() => setSelectedMethod(m.id as PaymentMethod)}
                       className={`flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-3xl border-2 transition-all cursor-pointer ${
                         isSelected
-                          ? `${m.accent} shadow-md ring-2 ring-purple-500/20`
-                          : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
+                          ? `${m.accent} shadow-md ring-2 ring-[#F39200]/30`
+                          : "bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
                       }`}
                     >
                       <span className="font-extrabold text-sm sm:text-base">{m.name}</span>
@@ -381,13 +381,13 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
 
             {/* Panel for Yape / Plin */}
             {selectedMethod !== "efectivo" && (
-              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 space-y-5 shadow-xs">
+              <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-5 space-y-5 shadow-xs">
                 {/* QR Section & Instructions */}
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 border-b border-[#E5DFD3] dark:border-zinc-800 pb-4">
                   {/* QR Image Box */}
                   <div className="flex flex-col items-center gap-2 shrink-0">
-                    <div className="relative p-2.5 bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-700 shadow-sm">
-                      <span className="absolute -top-2 left-3 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-purple-600 text-white">
+                    <div className="relative p-2.5 bg-white dark:bg-zinc-950 rounded-2xl border border-[#E5DFD3] dark:border-zinc-700 shadow-sm">
+                      <span className="absolute -top-2 left-3 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-[#F39200] text-white">
                         {selectedMethod}
                       </span>
                       <Image
@@ -398,7 +398,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                         className="rounded-xl object-contain"
                       />
                     </div>
-                    <span className="text-xs font-black text-purple-700 dark:text-purple-300">
+                    <span className="text-xs font-black text-[#874800] dark:text-[#F39200]">
                       Monto: S/ {totalAmount.toFixed(2)}
                     </span>
                   </div>
@@ -415,8 +415,8 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                 </div>
 
                 {/* Dotted Capture Container */}
-                <div className="border-2 border-dashed border-purple-200 dark:border-purple-900/60 rounded-3xl p-5 bg-purple-50/30 dark:bg-purple-950/10 space-y-4 text-center">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto shadow-xs">
+                <div className="border-2 border-dashed border-[#F39200]/40 dark:border-[#F39200]/30 rounded-3xl p-5 bg-[#F8F5EE] dark:bg-zinc-900/60 space-y-4 text-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F39200]/20 dark:bg-[#F39200]/30 text-[#874800] dark:text-[#F39200] flex items-center justify-center mx-auto shadow-xs">
                     <Camera className="w-6 h-6" />
                   </div>
 
@@ -431,14 +431,14 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
 
                   {/* Voucher Preview if uploaded */}
                   {voucherPreview && (
-                    <div className="p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-purple-300 dark:border-purple-800 flex items-center justify-between gap-3 text-left">
+                    <div className="p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-[#059669] dark:border-emerald-800 flex items-center justify-between gap-3 text-left">
                       <div className="flex items-center gap-3 min-w-0">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" />
                         <div className="truncate">
                           <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
                             {voucherName || "Comprobante.png"}
                           </p>
-                          <p className="text-[10px] text-emerald-600 font-semibold">
+                          <p className="text-[10px] text-[#059669] font-semibold">
                             ✓ Imagen cargada correctamente
                           </p>
                         </div>
@@ -462,7 +462,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                     <Button
                       type="button"
                       onClick={() => cameraInputRef.current?.click()}
-                      className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-2xl gap-2 shadow-md shadow-purple-600/20 cursor-pointer"
+                      className="bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs py-2.5 px-4 rounded-2xl gap-2 shadow-md shadow-[#F39200]/20 cursor-pointer"
                     >
                       <Camera className="w-4 h-4" />
                       <span>Tomar Fotografía (Cámara)</span>
@@ -472,7 +472,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       type="button"
                       variant="outline"
                       onClick={() => fileInputRef.current?.click()}
-                      className="border-purple-300 dark:border-purple-800 hover:bg-purple-100/50 text-purple-700 dark:text-purple-300 font-extrabold text-xs py-2.5 px-4 rounded-2xl gap-2 cursor-pointer"
+                      className="border-[#E5DFD3] hover:bg-[#ECE8DE] text-[#1A1A1A] dark:text-zinc-300 font-extrabold text-xs py-2.5 px-4 rounded-2xl gap-2 cursor-pointer"
                     >
                       <ImageIcon className="w-4 h-4" />
                       <span>Galería / Archivo</span>
@@ -491,7 +491,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       placeholder={selectedMethod === "plin" ? "Ej. 65078148 o 7B666E20AFEF" : "Ej. 19435083"}
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
-                      className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2"
+                      className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2 border-[#E5DFD3]"
                     />
                   </div>
 
@@ -505,7 +505,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                         placeholder="Ej. 083"
                         value={securityCode}
                         onChange={(e) => setSecurityCode(e.target.value)}
-                        className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2 font-mono font-bold"
+                        className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2 font-mono font-bold border-[#E5DFD3]"
                       />
                     </div>
                   )}
@@ -519,7 +519,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       placeholder="Ej. 30 Jul 2026 02:44 PM"
                       value={operationDate}
                       onChange={(e) => setOperationDate(e.target.value)}
-                      className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2 font-mono font-bold"
+                      className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2 font-mono font-bold border-[#E5DFD3]"
                     />
                   </div>
                 </div>
@@ -528,8 +528,8 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
 
             {/* Panel for Efectivo */}
             {selectedMethod === "efectivo" && (
-              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xs">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+              <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xs">
+                <div className="flex items-center gap-2 text-[#059669] dark:text-emerald-400 font-bold text-sm">
                   <Banknote className="w-5 h-5" />
                   <span>Pago en Efectivo</span>
                 </div>
@@ -546,15 +546,15 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       placeholder={`Ej. ${(Math.ceil(totalAmount / 10) * 10).toFixed(2)}`}
                       value={receivedAmount}
                       onChange={(e) => setReceivedAmount(e.target.value)}
-                      className="bg-zinc-50 dark:bg-zinc-800/60 text-base font-bold py-2"
+                      className="bg-zinc-50 dark:bg-zinc-800/60 text-base font-bold py-2 border-[#E5DFD3]"
                     />
                   </div>
 
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl flex flex-col justify-center">
-                    <span className="text-[10px] uppercase font-black tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-[#059669]/30 rounded-2xl flex flex-col justify-center">
+                    <span className="text-[10px] uppercase font-black tracking-wider text-[#059669] dark:text-emerald-400">
                       Vuelto a Entregar
                     </span>
-                    <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                    <span className="text-2xl font-black text-[#059669] dark:text-emerald-400">
                       S/ {cashChange.toFixed(2)}
                     </span>
                   </div>
@@ -568,7 +568,7 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                       key={amt}
                       type="button"
                       onClick={() => setReceivedAmount(amt.toFixed(2))}
-                      className="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-zinc-800 dark:text-zinc-200 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                      className="px-3 py-1 bg-[#ECE8DE] dark:bg-zinc-800 hover:bg-[#E5DFD3] text-zinc-800 dark:text-zinc-200 rounded-xl text-xs font-bold transition-all cursor-pointer"
                     >
                       S/ {amt.toFixed(2)}
                     </button>
@@ -580,22 +580,22 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
         </div>
 
         {/* Footer Confirmation Bar */}
-        <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
+        <div className="pt-4 border-t border-[#E5DFD3] dark:border-zinc-800 space-y-4">
           <label className="flex items-center gap-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={shouldPrint}
               onChange={(e) => setShouldPrint(e.target.checked)}
-              className="w-4 h-4 rounded-md accent-purple-600 cursor-pointer"
+              className="w-4 h-4 rounded-md accent-[#F39200] cursor-pointer"
             />
-            <Printer className="w-4 h-4 text-purple-600" />
+            <Printer className="w-4 h-4 text-[#874800] dark:text-[#F39200]" />
             <span>Imprimir comprobante al confirmar</span>
           </label>
 
           <Button
             type="button"
             onClick={handleConfirm}
-            className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg shadow-purple-600/30 gap-2 cursor-pointer transition-all active:scale-[0.99]"
+            className="w-full py-4 bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg shadow-[#059669]/30 gap-2 cursor-pointer transition-all active:scale-[0.99]"
           >
             <ShieldCheck className="w-5 h-5" />
             <span>Confirmar Pago y Liberar Mesa</span>

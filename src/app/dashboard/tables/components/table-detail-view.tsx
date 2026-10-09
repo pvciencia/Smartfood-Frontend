@@ -60,7 +60,7 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
             Mozo: <span className="font-bold text-zinc-700 dark:text-zinc-300">{order.waiter || table.waiter || "Garzón"}</span>
           </span>
           {rounds.length > 1 && (
-            <span className="text-purple-700 dark:text-purple-400 font-bold">
+            <span className="text-[#874800] dark:text-[#FDBA74] font-bold">
               • {rounds.length} rondas
             </span>
           )}
@@ -84,8 +84,8 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
                 onClick={() => setSelectedRoundIndex(idx)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-transparent"
+                    ? "bg-[#1A1A1A] text-white dark:bg-[#F8F5EE] dark:text-[#1A1A1A] shadow-sm"
+                    : "bg-[#ECE8DE] dark:bg-zinc-800 text-zinc-700 dark:text-zinc-400 hover:bg-[#E5DFD3] dark:hover:bg-zinc-700 border border-transparent"
                 }`}
               >
                 <span>Ronda {idx + 1}</span>
@@ -96,7 +96,7 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
                   className={`px-1.5 py-0.2 rounded-full text-[9px] font-black ${
                     isSelected
                       ? "bg-white/20 text-white dark:bg-zinc-900/20 dark:text-zinc-900"
-                      : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                      : "bg-[#E5DFD3] dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
                   }`}
                 >
                   {roundItemCount}
@@ -118,7 +118,7 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
           />
         </div>
       ) : (
-        <div className="p-8 text-center bg-white dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl">
+        <div className="p-8 text-center bg-white dark:bg-zinc-900 border border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-3xl">
           <p className="text-sm text-zinc-500 font-medium">
             No hay rondas registradas aún para esta mesa.
           </p>
@@ -127,11 +127,11 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
 
       {/* 4. Sticky Bottom Action Bar (Floating for comfortable thumb access) */}
       <div className="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto">
-        <div className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 p-2 sm:p-2.5 rounded-2xl shadow-2xl flex items-center gap-2">
+        <div className="bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-md border border-[#E5DFD3] dark:border-zinc-800 p-2 sm:p-2.5 rounded-2xl shadow-2xl flex items-center gap-2">
           {/* + Nueva Ronda */}
           <Link
             href={`/dashboard/tables/${table.id}/select-products`}
-            className="flex-1 py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-purple-600/20 active:scale-95 transition-all text-center"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-[#F39200]/25 active:scale-95 transition-all text-center"
           >
             <PlusCircle className="w-4 h-4" />
             <span>+ Nueva Ronda</span>
@@ -140,7 +140,7 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
           {/* Cobrar Mesa */}
           <Link
             href={`/dashboard/tables/${table.id}/payment`}
-            className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95 transition-all text-center"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-[#059669]/25 active:scale-95 transition-all text-center"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Cobrar · S/ {totalAccumulated.toFixed(2)}</span>

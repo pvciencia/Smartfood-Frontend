@@ -278,7 +278,7 @@ export function buildComandaHtml(data: ThermalComandaData): string {
 
         <div class="separator"></div>
         <div class="center bold uppercase footer-text">
-          FOODCORE POS - COCINA
+          SMARTFOOD POS - COCINA
         </div>
         <div class="cut-space"></div>
       </div>
@@ -381,7 +381,7 @@ export function buildTicketHtml(data: ThermalTicketData): string {
     </head>
     <body>
       <div class="ticket-container">
-        <div class="center bold title uppercase">LA CHICHARRONERÍA</div>
+        <div class="center bold title uppercase">RESTAURANTE ANTICUCHERÍA MATÍAS</div>
         <div class="center bold uppercase">NOTA DE VENTA</div>
         <div class="double-separator"></div>
 
@@ -425,9 +425,7 @@ export function buildTicketHtml(data: ThermalTicketData): string {
 
         <div class="double-separator"></div>
         <div class="footer-text bold uppercase">
-          <div class="bold">¡GRACIAS POR SU PREFERENCIA!</div>
-          <div style="margin-top: 3px; font-weight: bold;">Created by CodeLabs</div>
-          <div style="font-size: 10px; font-weight: bold;">https://codelabs-solutions.com</div>
+          <div style="margin-top: 3px; font-weight: bold;">Restaurante Anticuchería Matías, gracias por su preferencia</div>
         </div>
         <div class="cut-space"></div>
       </div>

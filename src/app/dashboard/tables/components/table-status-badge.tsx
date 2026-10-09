@@ -41,13 +41,13 @@ export const TableStatusBadge: React.FC<TableStatusBadgeProps> = ({
     },
     en_cocina: {
       label: "Ocupada",
-      variant: "indigo" as const,
-      dot: "bg-indigo-500 animate-pulse",
+      variant: "primary" as const,
+      dot: "bg-[#F39200] animate-pulse",
     },
     kitchen: {
       label: "Ocupada",
-      variant: "indigo" as const,
-      dot: "bg-indigo-500 animate-pulse",
+      variant: "primary" as const,
+      dot: "bg-[#F39200] animate-pulse",
     },
   }
 

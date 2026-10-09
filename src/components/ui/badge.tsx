@@ -3,6 +3,8 @@ import React from "react"
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?:
     | "default"
+    | "primary"
+    | "brand"
     | "secondary"
     | "outline"
     | "success"
@@ -11,6 +13,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
     | "indigo"
     | "purple"
     | "muted"
+    | "neutral"
 }
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -20,27 +23,33 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const base =
-    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all"
+    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all"
 
   const variants: Record<NonNullable<BadgeProps["variant"]>, string> = {
     default:
-      "bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100",
+      "bg-[#1A1A1A] text-white border-[#1A1A1A] dark:bg-[#F8F5EE] dark:text-[#1A1A1A] dark:border-[#F8F5EE]",
+    primary:
+      "bg-[#F39200]/15 text-[#874800] border-[#F39200]/30 dark:bg-[#F39200]/20 dark:text-[#FDBA74] dark:border-[#F39200]/40",
+    brand:
+      "bg-[#F39200] text-white border-[#F39200]",
     secondary:
-      "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
+      "bg-[#059669]/15 text-[#065F46] border-[#059669]/30 dark:bg-[#059669]/20 dark:text-[#34D399] dark:border-[#059669]/40",
     outline:
-      "bg-transparent text-zinc-700 border-zinc-200 dark:text-zinc-300 dark:border-zinc-800",
+      "bg-transparent text-[#1A1A1A] border-[#E5DFD3] dark:text-zinc-300 dark:border-zinc-800",
     success:
-      "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400",
+      "bg-[#059669]/15 text-[#065F46] border-[#059669]/30 dark:bg-[#059669]/20 dark:text-[#34D399] dark:border-[#059669]/40",
     warning:
-      "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400",
+      "bg-[#F39200]/15 text-[#874800] border-[#F39200]/30 dark:bg-[#F39200]/20 dark:text-[#FDBA74] dark:border-[#F39200]/40",
     danger:
-      "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-400",
+      "bg-rose-500/15 text-rose-700 border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800/40",
     indigo:
-      "bg-indigo-500/10 text-indigo-600 border-indigo-500/20 dark:text-indigo-400",
+      "bg-[#F39200]/15 text-[#874800] border-[#F39200]/30 dark:bg-[#F39200]/20 dark:text-[#FDBA74]",
     purple:
-      "bg-purple-500/10 text-purple-600 border-purple-500/20 dark:text-purple-400",
+      "bg-[#F39200]/15 text-[#874800] border-[#F39200]/30 dark:bg-[#F39200]/20 dark:text-[#FDBA74]",
     muted:
-      "bg-zinc-100 text-zinc-500 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700",
+      "bg-[#ECE8DE] text-zinc-700 border-[#E5DFD3] dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700",
+    neutral:
+      "bg-[#ECE8DE] text-[#1A1A1A] border-[#E5DFD3] dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700",
   }
 
   return (

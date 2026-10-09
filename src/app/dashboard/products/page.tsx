@@ -66,7 +66,7 @@ export default function ProductsPage() {
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
               Catálogo de Productos
             </h1>
-            <span className="px-2 py-0.5 rounded-full text-xs font-black bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">
+            <span className="px-2 py-0.5 rounded-full text-xs font-black bg-[#F39200]/15 dark:bg-[#F39200]/25 text-[#874800] dark:text-[#F39200]">
               {categories.length} categorías
             </span>
           </div>
@@ -80,7 +80,7 @@ export default function ProductsPage() {
           <button
             type="button"
             onClick={handleOpenProduct}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-md shadow-purple-600/20 transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F39200] hover:bg-[#D97706] text-white text-xs font-extrabold shadow-md shadow-[#F39200]/20 transition-all cursor-pointer active:scale-95"
           >
             <PackagePlus className="w-4 h-4" />
             <span>+ Producto</span>
@@ -89,7 +89,7 @@ export default function ProductsPage() {
           <button
             type="button"
             onClick={handleOpenCombo}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-600/20 transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#874800] hover:bg-[#6e3b00] text-white text-xs font-extrabold shadow-md shadow-[#874800]/20 transition-all cursor-pointer active:scale-95"
           >
             <Boxes className="w-4 h-4" />
             <span>+ Combo</span>
@@ -98,9 +98,9 @@ export default function ProductsPage() {
           <button
             type="button"
             onClick={handleOpenCategory}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-extrabold transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800 text-xs font-extrabold transition-all cursor-pointer active:scale-95"
           >
-            <Tag className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+            <Tag className="w-4 h-4 text-[#F39200]" />
             <span>Categorías ({categories.length})</span>
           </button>
         </div>
@@ -116,13 +116,13 @@ export default function ProductsPage() {
         {/* Right Column: Desktop Tabs & Forms (Hidden on mobile to avoid long scroll, accessible via FAB & header) */}
         <div className="hidden lg:block lg:col-span-5 xl:col-span-4 space-y-4 lg:sticky lg:top-24">
           {/* Tab Navigation Pill Bar */}
-          <div className="bg-zinc-100 dark:bg-zinc-800/80 p-1.5 rounded-2xl flex items-center gap-1 border border-zinc-200/80 dark:border-zinc-700/60 shadow-xs">
+          <div className="bg-[#ECE8DE] dark:bg-zinc-800/80 p-1.5 rounded-2xl flex items-center gap-1 border border-[#E5DFD3] dark:border-zinc-700/60 shadow-xs">
             <button
               type="button"
               onClick={() => setActiveDesktopTab("product")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 activeDesktopTab === "product"
-                  ? "bg-white dark:bg-zinc-900 text-purple-700 dark:text-purple-300 shadow-xs"
+                  ? "bg-white dark:bg-zinc-900 text-[#874800] dark:text-[#F39200] shadow-xs"
                   : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }`}
             >
@@ -135,7 +135,7 @@ export default function ProductsPage() {
               onClick={() => setActiveDesktopTab("combo")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 activeDesktopTab === "combo"
-                  ? "bg-white dark:bg-zinc-900 text-indigo-700 dark:text-indigo-300 shadow-xs"
+                  ? "bg-white dark:bg-zinc-900 text-[#874800] dark:text-[#F39200] shadow-xs"
                   : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }`}
             >
@@ -148,7 +148,7 @@ export default function ProductsPage() {
               onClick={() => setActiveDesktopTab("category")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 activeDesktopTab === "category"
-                  ? "bg-white dark:bg-zinc-900 text-purple-700 dark:text-purple-300 shadow-xs"
+                  ? "bg-white dark:bg-zinc-900 text-[#874800] dark:text-[#F39200] shadow-xs"
                   : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }`}
             >
@@ -176,9 +176,9 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={handleOpenCategory}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-extrabold shadow-xl border border-zinc-200 dark:border-zinc-800 cursor-pointer active:scale-95"
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-extrabold shadow-xl border border-[#E5DFD3] dark:border-zinc-800 cursor-pointer active:scale-95"
             >
-              <Tag className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <Tag className="w-4 h-4 text-[#F39200]" />
               <span>Categorías</span>
             </button>
 
@@ -186,7 +186,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={handleOpenCombo}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-extrabold shadow-xl shadow-indigo-600/30 cursor-pointer active:scale-95"
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#874800] text-white text-xs font-extrabold shadow-xl shadow-[#874800]/30 cursor-pointer active:scale-95"
             >
               <Boxes className="w-4 h-4" />
               <span>Nuevo Combo</span>
@@ -196,7 +196,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={handleOpenProduct}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-purple-600 text-white text-xs font-extrabold shadow-xl shadow-purple-600/30 cursor-pointer active:scale-95"
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F39200] text-white text-xs font-extrabold shadow-xl shadow-[#F39200]/30 cursor-pointer active:scale-95"
             >
               <PackagePlus className="w-4 h-4" />
               <span>Nuevo Producto</span>
@@ -210,8 +210,8 @@ export default function ProductsPage() {
           onClick={() => setIsFabOpen(!isFabOpen)}
           className={`w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-transform duration-200 cursor-pointer active:scale-90 ${
             isFabOpen
-              ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rotate-45"
-              : "bg-purple-600 text-white shadow-purple-600/40"
+              ? "bg-[#1A1A1A] dark:bg-zinc-100 text-white dark:text-zinc-900 rotate-45"
+              : "bg-[#F39200] text-white shadow-[#F39200]/40"
           }`}
           title="Acciones rápidas de productos"
         >

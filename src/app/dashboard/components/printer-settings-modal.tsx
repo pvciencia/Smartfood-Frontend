@@ -193,7 +193,7 @@ export function PrinterSettingsModal({ isOpen, onClose }: PrinterSettingsModalPr
         {/* Header */}
         <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#F39200] flex items-center justify-center font-bold">
               <Printer className="w-5 h-5" />
             </div>
             <div>
@@ -217,17 +217,17 @@ export function PrinterSettingsModal({ isOpen, onClose }: PrinterSettingsModalPr
         {/* Content Form */}
         <form onSubmit={handleSave} className="space-y-4">
           {isLoading ? (
-            <div className="py-8 flex items-center justify-center text-purple-600 gap-2">
+            <div className="py-8 flex items-center justify-center text-[#F39200] gap-2">
               <Loader2 className="w-5 h-5 animate-spin" />
               <span className="text-xs font-semibold text-zinc-500">Cargando configuración...</span>
             </div>
           ) : (
             <>
               {/* Section 1: Local Print Bridge (For mobile and PC) */}
-              <div className="p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#F8F5EE] dark:bg-zinc-800/50 border border-[#E5DFD3] dark:border-zinc-700/60 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-purple-900 dark:text-purple-200">
-                    <Smartphone className="w-4 h-4 text-purple-600" />
+                  <div className="flex items-center gap-2 text-[#874800] dark:text-amber-300">
+                    <Smartphone className="w-4 h-4 text-[#F39200]" />
                     <span className="text-xs font-extrabold">Servidor de Impresión Local (Print Bridge)</span>
                   </div>
 
@@ -275,7 +275,7 @@ export function PrinterSettingsModal({ isOpen, onClose }: PrinterSettingsModalPr
 
                 {/* Direct Test Button */}
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300">
+                  <span className="text-[11px] font-semibold text-[#874800] dark:text-amber-300">
                     Probar desde este dispositivo:
                   </span>
                   <Button
@@ -283,7 +283,7 @@ export function PrinterSettingsModal({ isOpen, onClose }: PrinterSettingsModalPr
                     onClick={handleTestBridge}
                     disabled={isTestingBridge}
                     size="sm"
-                    className="rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs gap-1.5 h-8 px-3.5 shadow-sm cursor-pointer"
+                    className="rounded-xl bg-[#F39200] hover:bg-[#D97706] text-white font-bold text-xs gap-1.5 h-8 px-3.5 shadow-sm cursor-pointer"
                   >
                     {isTestingBridge ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -374,7 +374,7 @@ export function PrinterSettingsModal({ isOpen, onClose }: PrinterSettingsModalPr
                 <Button
                   type="submit"
                   disabled={isSaving}
-                  className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-extrabold gap-2 px-5 shadow-md shadow-purple-600/30 cursor-pointer"
+                  className="bg-[#F39200] hover:bg-[#D97706] text-white rounded-xl text-xs font-extrabold gap-2 px-5 shadow-md shadow-[#F39200]/25 cursor-pointer"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Guardar Configuración</span>

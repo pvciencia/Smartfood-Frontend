@@ -66,8 +66,10 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         setPrice("")
         await fetchCatalog(token)
         onSuccess?.()
-        return
+      } else {
+        toast.error("No se pudo registrar el producto en el servidor.")
       }
+      return
     } else {
       addProduct(name.trim(), numPrice, targetCatStr)
       toast.success(`Producto "${name.trim()}" agregado localmente`)
@@ -80,14 +82,14 @@ export const ProductForm: React.FC<ProductFormProps> = ({
 
   const containerClasses = isModal
     ? "p-7 space-y-6"
-    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs"
+    : "bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs"
 
   return (
     <div className={containerClasses}>
       {showHeader && (
-        <div className="border-b border-zinc-100 dark:border-zinc-800 pb-3">
-          <h2 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <PackagePlus className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+        <div className="border-b border-[#E5DFD3] dark:border-zinc-800 pb-3">
+          <h2 className="text-base font-extrabold text-[#1A1A1A] dark:text-zinc-100 flex items-center gap-2">
+            <PackagePlus className="w-5 h-5 text-[#F39200]" />
             Registrar Nuevo Producto
           </h2>
           <p className="text-xs text-zinc-500 mt-0.5 font-medium">
@@ -107,7 +109,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
             placeholder="Ej. Ceviche Mixto, Lomo Saltado, Chicha Morada"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl"
+            className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl border-[#E5DFD3]"
             autoFocus={isModal}
           />
         </div>
@@ -140,12 +142,12 @@ export const ProductForm: React.FC<ProductFormProps> = ({
               placeholder="0.00"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl"
+              className="bg-zinc-50 dark:bg-zinc-800/60 text-xs py-2.5 rounded-xl border-[#E5DFD3]"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center gap-3 pt-3 border-t border-[#E5DFD3] dark:border-zinc-800">
           {onCancel && (
             <Button
               type="button"
@@ -161,7 +163,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
             disabled={isSubmitting}
             className={`${
               onCancel ? "flex-1" : "w-full"
-            } bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs py-3 rounded-xl gap-2 shadow-md shadow-purple-600/20 cursor-pointer disabled:opacity-50`}
+            } bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs py-3 rounded-xl gap-2 shadow-md shadow-[#F39200]/20 cursor-pointer disabled:opacity-50`}
           >
             <Plus className="w-4 h-4" />
             <span>{isSubmitting ? "Guardando..." : "Agregar Producto"}</span>

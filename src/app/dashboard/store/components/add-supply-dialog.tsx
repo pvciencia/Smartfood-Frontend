@@ -64,7 +64,7 @@ export const AddSupplyDialog: React.FC<AddSupplyDialogProps> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full h-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -81,7 +81,7 @@ export const AddSupplyDialog: React.FC<AddSupplyDialogProps> = ({
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="w-full h-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               {units.map((u) => (
                 <option key={u} value={u}>
@@ -113,7 +113,7 @@ export const AddSupplyDialog: React.FC<AddSupplyDialogProps> = ({
           <Button
             type="submit"
             size="sm"
-            className="bg-purple-600 hover:bg-purple-700 text-white font-bold"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
           >
             Agregar a Bodega
           </Button>

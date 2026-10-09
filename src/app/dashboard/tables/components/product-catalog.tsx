@@ -227,24 +227,24 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           isBodegaCard
             ? "border-emerald-200/90 dark:border-emerald-900/60 shadow-xs hover:border-emerald-400"
             : isExtra
-            ? "border-orange-300/90 dark:border-orange-800/80 bg-orange-50/20 dark:bg-orange-950/10 shadow-xs hover:border-orange-400"
+            ? "border-amber-300/90 dark:border-amber-800/80 bg-amber-50/30 dark:bg-amber-950/10 shadow-xs hover:border-[#F39200]"
             : inDraftQty > 0
-            ? "border-purple-400/80 dark:border-purple-600/80 bg-purple-50/20 dark:bg-purple-950/10 shadow-xs"
-            : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700"
+            ? "border-[#F39200]/80 dark:border-[#F39200]/80 bg-[#F39200]/10 dark:bg-[#F39200]/15 shadow-xs"
+            : "border-[#E5DFD3] dark:border-zinc-800 hover:border-[#F39200]/40"
         }`}
       >
         <div>
           {/* Header Badges */}
           <div className="flex items-center justify-between mb-2 flex-wrap gap-1">
             <div className="flex items-center gap-1">
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-500 bg-[#ECE8DE] dark:bg-zinc-800 px-2 py-0.5 rounded-md">
                 <Tag className="w-3 h-3 text-zinc-400" />
                 {typeof prod.category === "string" ? prod.category : (prod.category as any)?.name || "General"}
               </span>
 
               {isExtra && (
-                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300 px-2 py-0.5 rounded-md border border-orange-300/60 dark:border-orange-800">
-                  <Diamond className="w-3 h-3 fill-orange-500 text-orange-500" />
+                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#F39200] px-2 py-0.5 rounded-md border border-[#F39200]/30">
+                  <Diamond className="w-3 h-3 fill-[#F39200] text-[#F39200]" />
                   Extra
                 </span>
               )}
@@ -258,7 +258,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             </div>
 
             {inDraftQty > 0 && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-black text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60 px-2 py-0.5 rounded-md border border-purple-200 dark:border-purple-900">
+              <span className="inline-flex items-center gap-1 text-[10px] font-black text-[#874800] dark:text-[#F39200] bg-[#F39200]/20 dark:bg-[#F39200]/30 px-2 py-0.5 rounded-md border border-[#F39200]/40">
                 <Check className="w-3 h-3" />
                 {inDraftQty}x
               </span>
@@ -266,20 +266,20 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           </div>
 
           {/* Product Name */}
-          <h3 className={`font-extrabold text-sm transition-colors leading-tight ${isExtra ? "text-orange-950 dark:text-orange-100 group-hover:text-orange-600" : "text-zinc-900 dark:text-zinc-100 group-hover:text-purple-600 dark:group-hover:text-purple-400"}`}>
+          <h3 className={`font-extrabold text-sm transition-colors leading-tight ${isExtra ? "text-[#1A1A1A] dark:text-zinc-100 group-hover:text-[#F39200]" : "text-[#1A1A1A] dark:text-zinc-100 group-hover:text-[#F39200] dark:group-hover:text-[#F39200]"}`}>
             {prod.name}
           </h3>
         </div>
 
         {/* Price & Action Button */}
-        <div className="flex items-center justify-between mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
-          <span className={`text-base font-black ${isExtra ? "text-orange-600 dark:text-orange-400" : "text-purple-700 dark:text-purple-400"}`}>
+        <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#E5DFD3]/80 dark:border-zinc-800/80">
+          <span className={`text-base font-black ${isExtra ? "text-[#874800] dark:text-[#F39200]" : "text-[#874800] dark:text-[#F39200]"}`}>
             S/ {displayPrice.toFixed(2)}
           </span>
 
           {inDraftQty > 0 ? (
             <div
-              className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl"
+              className="flex items-center gap-1 bg-[#ECE8DE] dark:bg-zinc-800 p-1 rounded-xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -290,14 +290,14 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                 <Minus className="w-3.5 h-3.5" />
               </button>
 
-              <span className="w-5 text-center text-xs font-black text-zinc-900 dark:text-zinc-100">
+              <span className="w-5 text-center text-xs font-black text-[#1A1A1A] dark:text-zinc-100">
                 {inDraftQty}
               </span>
 
               <button
                 type="button"
                 onClick={() => onAddProduct(prodToAdd, 1)}
-                className={`w-7 h-7 rounded-lg text-white flex items-center justify-center font-black shadow-2xs hover:scale-105 transition-all cursor-pointer ${isExtra ? "bg-orange-600 dark:bg-orange-500" : "bg-purple-600 dark:bg-purple-500"}`}
+                className="w-7 h-7 rounded-lg text-white flex items-center justify-center font-black shadow-2xs hover:scale-105 transition-all cursor-pointer bg-[#F39200] hover:bg-[#D97706]"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -309,11 +309,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                 e.stopPropagation()
                 onAddProduct(prodToAdd, 1)
               }}
-              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all shadow-2xs cursor-pointer ${
-                isExtra
-                  ? "bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 group-hover:bg-orange-600 group-hover:text-white dark:group-hover:bg-orange-500"
-                  : "bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 group-hover:bg-purple-600 group-hover:text-white dark:group-hover:bg-purple-500"
-              }`}
+              className="w-8 h-8 rounded-xl flex items-center justify-center transition-all shadow-2xs cursor-pointer bg-[#F39200]/15 text-[#874800] dark:text-[#F39200] group-hover:bg-[#F39200] group-hover:text-white"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -353,8 +349,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           onClick={() => setSelectedCategory("all")}
           className={`px-4.5 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
             selectedCategory === "all"
-              ? "bg-purple-600 text-white shadow-xs shadow-purple-600/30"
-              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-transparent"
+              ? "bg-[#F39200] text-white shadow-xs shadow-[#F39200]/30"
+              : "bg-[#ECE8DE] dark:bg-zinc-800 text-[#1A1A1A] dark:text-zinc-400 hover:bg-[#E5DFD3] dark:hover:bg-zinc-700 border border-transparent"
           }`}
         >
           Todos
@@ -367,17 +363,17 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             onClick={() => setSelectedCategory(EXTRAS_CAT)}
             className={`px-4.5 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
               selectedCategory === EXTRAS_CAT
-                ? "bg-orange-600 text-white shadow-md shadow-orange-600/20"
-                : "bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-400 border border-orange-300 dark:border-orange-900/60 hover:bg-orange-100"
+                ? "bg-[#874800] text-white shadow-md shadow-[#874800]/20"
+                : "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-900/60 hover:bg-amber-100"
             }`}
           >
-            <Diamond className="w-3.5 h-3.5 fill-orange-500" />
+            <Diamond className="w-3.5 h-3.5 fill-[#F39200] text-[#F39200]" />
             <span>Extras</span>
             <span
               className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${
                 selectedCategory === EXTRAS_CAT
                   ? "bg-white/20 text-white"
-                  : "bg-orange-200/80 dark:bg-orange-900 text-orange-900 dark:text-orange-200"
+                  : "bg-amber-200/80 dark:bg-amber-900 text-amber-900 dark:text-amber-200"
               }`}
             >
               {extraProducts.length}
@@ -392,8 +388,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             onClick={() => setSelectedCategory(BODEGA_CAT)}
             className={`px-4.5 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
               selectedCategory === BODEGA_CAT
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-900/60 hover:bg-emerald-100"
+                ? "bg-[#059669] text-white shadow-md shadow-[#059669]/20"
+                : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-900/60 hover:bg-emerald-100"
             }`}
           >
             <Package className="w-3.5 h-3.5" />
@@ -425,8 +421,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               onClick={() => setSelectedCategory(cat)}
               className={`px-4.5 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-purple-600 text-white shadow-xs shadow-purple-600/30"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-transparent"
+                  ? "bg-[#F39200] text-white shadow-xs shadow-[#F39200]/30"
+                  : "bg-[#ECE8DE] dark:bg-zinc-800 text-[#1A1A1A] dark:text-zinc-400 hover:bg-[#E5DFD3] dark:hover:bg-zinc-700 border border-transparent"
               }`}
             >
               {cat} <span className="opacity-70 text-[10px]">({count})</span>

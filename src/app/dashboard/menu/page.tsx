@@ -280,21 +280,22 @@ export default function MenuPage() {
             variant="outline"
             size="sm"
             onClick={() => setViewMode("qr")}
-            className="gap-2 cursor-pointer"
+            className="gap-2 cursor-pointer border-[#E5DFD3]"
           >
-            <QrCode className="w-4 h-4 text-purple-600" /> Ver QR
+            <QrCode className="w-4 h-4 text-[#F39200]" /> Ver QR
           </Button>
           <Button
             size="sm"
             onClick={() => window.open("/carta", "_blank")}
-            className="bg-purple-600 hover:bg-purple-700 text-white font-bold gap-2 cursor-pointer"
+            className="bg-[#F39200] hover:bg-[#D97706] text-white font-bold gap-2 cursor-pointer"
           >
             <Eye className="w-4 h-4" /> Ver Carta (PDF)
           </Button>
         </div>
       </div>
 
-      {/* Section: Menú del Día (Entradas y Platos de Fondo con Precio General y Búsqueda) */}
+      {/* Section: Menú del Día (Entradas y Platos de Fondo con Precio General y Búsqueda) - Deshabilitado y oculto temporalmente */}
+      {/*
       <DailyMenuSection
         products={products}
         dailyMenuPrice={dailyMenuPrice}
@@ -305,6 +306,7 @@ export default function MenuPage() {
         onDeleteProduct={handleDeleteProduct}
         onOpenAddModal={handleOpenAddModal}
       />
+      */}
     </div>
   )
 }

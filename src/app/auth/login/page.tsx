@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-zinc-50 dark:bg-zinc-950 antialiased selection:bg-purple-500 selection:text-white">
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-[#F8F5EE] dark:bg-[#141414] antialiased selection:bg-[#F39200]/30 selection:text-[#874800]">
       {/* Left Form Section */}
       <div className="flex flex-col justify-center items-center p-6 sm:p-10 lg:p-16">
         <LoginForm />

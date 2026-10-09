@@ -87,13 +87,13 @@ export function UserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
+        <div className="px-6 py-5 border-b border-[#E5DFD3] dark:border-zinc-800 flex items-center justify-between bg-[#F8F5EE]/60 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/40 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-[#F39200]/15 dark:bg-[#F39200]/25 border border-[#F39200]/30 text-[#874800] dark:text-[#F39200] flex items-center justify-center font-bold">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white tracking-tight">
+              <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white tracking-tight">
                 {isEditing ? "Editar Usuario" : "Nuevo Usuario"}
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -105,7 +105,7 @@ export function UserModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-[#ECE8DE] dark:hover:bg-zinc-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,7 +131,7 @@ export function UserModal({
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Ej. Juan"
-                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/15 transition-all"
               />
             </div>
 
@@ -145,7 +145,7 @@ export function UserModal({
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Ej. Pérez"
-                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/15 transition-all"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ export function UserModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="usuario@foodcore.com"
-                className="w-full pl-10 pr-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/15 transition-all"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function UserModal({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={isEditing ? "Dejar en blanco para conservar la actual" : "••••••••"}
-                className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-purple-600 dark:focus:border-purple-500 focus:ring-4 focus:ring-purple-600/15 transition-all"
+                className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700/80 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#F39200] dark:focus:border-[#F39200] focus:ring-4 focus:ring-[#F39200]/15 transition-all"
               />
               <button
                 type="button"
@@ -204,8 +204,8 @@ export function UserModal({
                 onClick={() => setRole("ADMIN")}
                 className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
                   role === "ADMIN"
-                    ? "bg-purple-50 dark:bg-purple-950/50 border-purple-600 dark:border-purple-500 text-purple-700 dark:text-purple-300 ring-2 ring-purple-600/20"
-                    : "bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700/80 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300"
+                    ? "bg-[#F39200]/15 dark:bg-[#F39200]/25 border-[#F39200] text-[#874800] dark:text-[#F39200] ring-2 ring-[#F39200]/20"
+                    : "bg-zinc-50 dark:bg-zinc-800/40 border-[#E5DFD3] dark:border-zinc-700/80 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300"
                 }`}
               >
                 <Shield className="w-5 h-5 shrink-0" />
@@ -220,8 +220,8 @@ export function UserModal({
                 onClick={() => setRole("USER")}
                 className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
                   role === "USER"
-                    ? "bg-purple-50 dark:bg-purple-950/50 border-purple-600 dark:border-purple-500 text-purple-700 dark:text-purple-300 ring-2 ring-purple-600/20"
-                    : "bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700/80 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300"
+                    ? "bg-[#059669]/15 dark:bg-[#059669]/25 border-[#059669] text-[#059669] dark:text-emerald-400 ring-2 ring-[#059669]/20"
+                    : "bg-zinc-50 dark:bg-zinc-800/40 border-[#E5DFD3] dark:border-zinc-700/80 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300"
                 }`}
               >
                 <User className="w-5 h-5 shrink-0" />
@@ -234,7 +234,7 @@ export function UserModal({
           </div>
 
           {/* Modal Footer Buttons */}
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E5DFD3] dark:border-zinc-800">
             <Button
               type="button"
               variant="outline"
@@ -246,7 +246,7 @@ export function UserModal({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold px-5"
+              className="bg-[#874800] hover:bg-[#6e3b00] text-white rounded-xl font-bold px-5"
             >
               {isSubmitting ? (
                 <>

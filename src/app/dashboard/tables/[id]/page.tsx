@@ -99,7 +99,7 @@ export default function TableDetailPage() {
           </p>
           <Link
             href={`/dashboard/tables/${table.id}/select-products`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs shadow-md"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F39200] hover:bg-[#D97706] text-white font-bold rounded-xl text-xs shadow-md shadow-[#F39200]/25 transition-all"
           >
             Agregar Platos a la Comanda
           </Link>

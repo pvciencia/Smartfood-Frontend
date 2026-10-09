@@ -81,7 +81,7 @@ export const StoreItemRow: React.FC<StoreItemRowProps> = ({
             <button
               type="button"
               onClick={() => onUpdateStock(supply.id, 1)}
-              className="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold hover:bg-purple-700 transition-all shadow-2xs"
+              className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold hover:bg-emerald-700 transition-all shadow-2xs"
             >
               <Plus className="w-3 h-3" />
             </button>
@@ -100,8 +100,8 @@ export const StoreItemRow: React.FC<StoreItemRowProps> = ({
 
       {/* Quick Restock Drawer */}
       {isRestocking && (
-        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 mt-1 animate-in fade-in slide-in-from-top-1 duration-150">
-          <span className="text-xs font-semibold text-purple-700 dark:text-purple-300 whitespace-nowrap">
+        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 mt-1 animate-in fade-in slide-in-from-top-1 duration-150">
+          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
             + Reabastecer cantidad:
           </span>
           <Input
@@ -122,7 +122,7 @@ export const StoreItemRow: React.FC<StoreItemRowProps> = ({
           <Button
             size="sm"
             onClick={handleApplyRestock}
-            className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-bold"
+            className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
           >
             Confirmar
           </Button>

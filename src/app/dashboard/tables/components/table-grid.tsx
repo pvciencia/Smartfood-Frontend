@@ -196,7 +196,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
     <div className="space-y-4 sm:space-y-5">
       {/* Floor Tabs (Only visible on Desktop when multiple floors exist) */}
       {floors.length > 1 && (
-        <div className="hidden lg:flex items-center gap-2 overflow-x-auto max-w-full bg-zinc-100 dark:bg-zinc-800/60 p-1.5 rounded-2xl">
+        <div className="hidden lg:flex items-center gap-2 overflow-x-auto max-w-full bg-[#ECE8DE] dark:bg-zinc-800/60 p-1.5 rounded-2xl">
           {floors.map((floor) => {
             const tableCount = tables.filter((t) => Number(t.floorId) === Number(floor.id)).length
             const isSelected = selectedFloorId === floor.id
@@ -206,16 +206,16 @@ export const TableGrid: React.FC<TableGridProps> = ({
                 key={floor.id}
                 onClick={() => onSelectFloor(floor.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${isSelected
-                    ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-sm"
-                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                    ? "bg-white dark:bg-zinc-900 text-[#1A1A1A] dark:text-[#F8F5EE] shadow-sm"
+                    : "text-zinc-600 hover:text-[#1A1A1A] dark:text-zinc-400 dark:hover:text-zinc-200"
                   }`}
               >
-                <Layers className={`w-4 h-4 ${isSelected ? "text-purple-600 dark:text-purple-400" : "text-zinc-400"}`} />
+                <Layers className={`w-4 h-4 ${isSelected ? "text-[#F39200]" : "text-zinc-400"}`} />
                 <span>{floor.name}</span>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-black ${isSelected
-                      ? "bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300"
-                      : "bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400"
+                      ? "bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74]"
+                      : "bg-[#E5DFD3] dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
                     }`}
                 >
                   {tableCount} {tableCount === 1 ? "mesa" : "mesas"}
@@ -236,7 +236,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
             placeholder="Buscar mesa o garzón..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 pr-4 py-2.5 rounded-xl text-xs w-full bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
+            className="pl-9 pr-4 py-2.5 rounded-xl text-xs w-full bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-800"
           />
         </div>
 
@@ -256,7 +256,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
         <button
           type="button"
           onClick={onAddTableClick}
-          className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs shadow-md shadow-purple-600/20 transition-all cursor-pointer shrink-0 active:scale-95"
+          className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs shadow-md shadow-[#F39200]/25 transition-all cursor-pointer shrink-0 active:scale-95"
           title="Agregar nueva mesa"
         >
           <Plus className="w-4 h-4" />
@@ -267,7 +267,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
       {/* Filter Status Pills */}
       <div className="flex items-center justify-between gap-4 overflow-x-auto pb-1 text-xs">
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <span className="text-zinc-400 flex items-center gap-1 font-medium mr-1 text-xs shrink-0">
+          <span className="text-zinc-500 flex items-center gap-1 font-semibold mr-1 text-xs shrink-0">
             <Filter className="w-3.5 h-3.5" /> Estado:
           </span>
           {(
@@ -282,9 +282,9 @@ export const TableGrid: React.FC<TableGridProps> = ({
               <button
                 key={item.key}
                 onClick={() => setStatusFilter(item.key)}
-                className={`px-8.5 py-4 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${isSelected
-                    ? "bg-purple-600 text-white shadow-xs shadow-purple-600/30"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-transparent"
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${isSelected
+                    ? "bg-[#1A1A1A] text-white dark:bg-[#F8F5EE] dark:text-[#1A1A1A] shadow-xs"
+                    : "bg-[#ECE8DE] text-zinc-700 hover:bg-[#E5DFD3] dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 border border-transparent"
                   }`}
               >
                 {item.label} <span className="opacity-70 text-[10px]">({item.count})</span>
@@ -293,16 +293,16 @@ export const TableGrid: React.FC<TableGridProps> = ({
           })}
         </div>
 
-        <div className="hidden md:flex items-center gap-1.5 text-[11px] text-zinc-400 font-medium shrink-0 bg-purple-50/50 dark:bg-purple-950/20 px-3 py-1 rounded-xl border border-purple-200/50 dark:border-purple-900/40">
-          <Layers className="w-3.5 h-3.5 text-purple-600" />
+        <div className="hidden md:flex items-center gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400 font-medium shrink-0 bg-[#F39200]/10 px-3 py-1 rounded-xl border border-[#F39200]/25">
+          <Layers className="w-3.5 h-3.5 text-[#F39200]" />
           <span>Arrastra una mesa sobre otra para combinarlas</span>
         </div>
       </div>
 
       {/* Grid of Tables or Empty Floors State */}
       {floors.length === 0 ? (
-        <div className="text-center py-16 px-4 bg-white dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl space-y-4 shadow-xs">
-          <div className="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200/60 dark:border-purple-800/40 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+        <div className="text-center py-16 px-4 bg-white dark:bg-zinc-900 border border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-3xl space-y-4 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#F39200]/15 border border-[#F39200]/30 text-[#874800] dark:text-[#FDBA74] flex items-center justify-center mx-auto">
             <Layers className="w-6 h-6" />
           </div>
           <div className="space-y-1 max-w-sm mx-auto">
@@ -315,7 +315,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
           </div>
           <Button
             onClick={onAddFloorClick}
-            className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs rounded-xl px-5 py-2.5 shadow-md shadow-purple-600/20 cursor-pointer"
+            className="bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs rounded-xl px-5 py-2.5 shadow-md shadow-[#F39200]/25 cursor-pointer"
           >
             <Plus className="w-4 h-4 mr-1.5" />
             Crear Primer Piso
@@ -339,7 +339,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
+        <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-2xl">
           <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">
             No se encontraron mesas coincidentes en este piso.
           </p>
@@ -349,9 +349,9 @@ export const TableGrid: React.FC<TableGridProps> = ({
       {/* Confirmation Modal for Table Combination */}
       {combineConfirmModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-[#1A1A1A] border border-[#E5DFD3] dark:border-[#262626] rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74] flex items-center justify-center shrink-0">
                 <Layers className="w-6 h-6" />
               </div>
               <div>
@@ -376,7 +376,7 @@ export const TableGrid: React.FC<TableGridProps> = ({
               <Button
                 disabled={isProcessing}
                 onClick={confirmCombine}
-                className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs rounded-xl shadow-md shadow-purple-600/20 gap-2"
+                className="bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs rounded-xl shadow-md shadow-[#F39200]/25 gap-2"
               >
                 <Check className="w-4 h-4" />
                 <span>Confirmar Combinación</span>

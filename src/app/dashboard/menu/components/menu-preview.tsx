@@ -127,11 +127,11 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({
             size="sm"
             variant="ghost"
             onClick={() => window.open("/carta", "_blank")}
-            className="text-xs font-bold gap-1 text-purple-600 hover:text-purple-700 cursor-pointer"
+            className="text-xs font-bold gap-1 text-[#874800] hover:text-[#6e3b00] dark:text-[#F39200] cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" /> Abrir Vista Completa
           </Button>
-          <Badge variant="purple" className="font-bold">
+          <Badge variant="primary" className="font-bold">
             Simulador de Carta
           </Badge>
         </div>
@@ -142,7 +142,7 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({
           dailySpecials={dailySpecials}
           dailyMenuPrice={dailyMenuPrice}
           categorizedMenu={categorizedMenu}
-          restaurantName="LA CHICHARRONERÍA"
+          restaurantName="Restaurante Anticuchería Matías"
         />
       </div>
     </div>

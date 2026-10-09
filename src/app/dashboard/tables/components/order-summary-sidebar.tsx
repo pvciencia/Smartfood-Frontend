@@ -90,12 +90,12 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
   const defaultSubmitText = `Enviar Ronda ${nextRoundNum}`
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 flex flex-col justify-between h-full shadow-sm">
+    <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl p-5 flex flex-col justify-between h-full shadow-sm">
       {/* Sidebar Header */}
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-600 text-white font-black text-lg flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F39200] text-white font-black text-lg flex items-center justify-center shadow-xs">
               {table.label}
             </div>
             <div>
@@ -104,13 +104,13 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                   PEDIDO
                 </h2>
                 {rounds.length > 0 && (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#FDBA74] border border-[#F39200]/30">
                     {rounds.length} {rounds.length === 1 ? "ronda" : "rondas"}
                   </span>
                 )}
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1 mt-0.5 font-medium">
-                <UserCheck className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
+                <UserCheck className="w-3.5 h-3.5 text-[#F39200] shrink-0" />
                 Mesa atendida por: <span className="font-bold text-zinc-800 dark:text-zinc-200">{activeWaiter}</span>
               </p>
             </div>
@@ -123,7 +123,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
           <button
             type="button"
             onClick={onAddMoreClick}
-            className="w-full py-2.5 px-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-purple-100 transition-all cursor-pointer shadow-xs active:scale-98"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#F39200]/10 text-[#874800] dark:text-[#FDBA74] border border-[#F39200]/30 text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#F39200]/20 transition-all cursor-pointer shadow-xs active:scale-98"
           >
             <Plus className="w-4 h-4" />
             <span>+ Agregar más productos</span>
@@ -154,7 +154,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                           activeWaiter
                         )
                       }
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 cursor-pointer"
                     >
                       <Printer className="w-3 h-3" /> Imprimir
                     </button>
@@ -168,14 +168,14 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                            <span className="font-bold text-purple-600 dark:text-purple-400">
+                            <span className="font-bold text-[#874800] dark:text-[#FDBA74]">
                               {l.qty}x
                             </span>
                             <span className="font-bold truncate">
                               {l.name}
                             </span>
                             {l.isMenu && (
-                              <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                              <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-[#F39200]/15 dark:bg-[#F39200]/20 text-[#874800] dark:text-[#FDBA74] border border-[#F39200]/30">
                                 Menú
                               </span>
                             )}
@@ -192,7 +192,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                               <span className="font-medium text-zinc-700 dark:text-zinc-300">{l.dishEntry}</span>
                             </div>
                             <div className="flex items-center gap-1">
-                              <span className="text-purple-600 font-bold">• Fondo:</span>
+                              <span className="text-[#874800] font-bold">• Fondo:</span>
                               <span className="font-medium text-zinc-700 dark:text-zinc-300">{l.dishMain}</span>
                             </div>
                           </div>
@@ -214,7 +214,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
           {/* Current New Round Section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#874800] dark:text-[#FDBA74]">
                 NUEVA RONDA
               </span>
               <span className="text-[11px] font-semibold text-zinc-500">
@@ -242,7 +242,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                     className={`p-3 rounded-xl text-xs flex flex-col gap-2 transition-all ${
                       line.isMenuPair
                         ? "bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/40"
-                        : "bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-900/40"
+                        : "bg-[#F39200]/10 border border-[#F39200]/30"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -261,7 +261,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                           <button
                             type="button"
                             onClick={() => onUpdateQty(line.id, 1)}
-                            className="w-6 h-6 rounded bg-purple-600 text-white flex items-center justify-center font-bold hover:bg-purple-700 cursor-pointer"
+                            className="w-6 h-6 rounded bg-[#F39200] text-white flex items-center justify-center font-bold hover:bg-[#D97706] cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -312,7 +312,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="font-extrabold text-purple-700 dark:text-purple-300 text-sm block">
+                        <span className="font-extrabold text-[#874800] dark:text-[#FDBA74] text-sm block">
                           S/ {line.subtotal.toFixed(2)}
                         </span>
                         <button
@@ -328,8 +328,8 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
 
                     {/* Optional note indicator */}
                     {line.notes && (
-                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1 bg-white/60 dark:bg-zinc-900/60 px-2 py-1 rounded-lg border border-purple-100 dark:border-purple-900/40">
-                        <FileText className="w-3 h-3 text-purple-500 shrink-0" />
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1 bg-white/60 dark:bg-zinc-900/60 px-2 py-1 rounded-lg border border-[#F39200]/20">
+                        <FileText className="w-3 h-3 text-[#F39200] shrink-0" />
                         <span className="truncate">{line.notes}</span>
                       </div>
                     )}
@@ -362,10 +362,10 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
           )}
 
           <div className="flex justify-between items-center pt-1">
-            <span className="uppercase tracking-wider text-[10px] font-bold text-purple-700 dark:text-purple-300">
+            <span className="uppercase tracking-wider text-[10px] font-bold text-[#874800] dark:text-[#FDBA74]">
               ESTA RONDA:
             </span>
-            <span className="font-black text-purple-700 dark:text-purple-300 text-base">
+            <span className="font-black text-[#874800] dark:text-[#FDBA74] text-base">
               S/ {subtotalDraft.toFixed(2)}
             </span>
           </div>
@@ -376,7 +376,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
           <Button
             onClick={() => onConfirmRound(dailyMenuPrice)}
             disabled={rawDraftLines.length === 0}
-            className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs rounded-2xl shadow-md gap-2 disabled:opacity-50 transition-all cursor-pointer"
+            className="w-full py-3 bg-[#F39200] hover:bg-[#D97706] text-white font-extrabold text-xs rounded-2xl shadow-md shadow-[#F39200]/25 gap-2 disabled:opacity-50 transition-all cursor-pointer"
           >
             <Send className="w-4 h-4" />
             {submitButtonText || defaultSubmitText}
@@ -388,7 +388,7 @@ export const OrderSummarySidebar: React.FC<OrderSummarySidebarProps> = ({
               onClick={onOpenPayment}
               disabled={totalAmount <= 0}
               variant="outline"
-              className="w-full py-2.5 text-emerald-600 border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 dark:border-emerald-800 font-bold text-xs rounded-2xl gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 text-[#059669] border-[#059669]/40 hover:bg-[#059669]/10 dark:hover:bg-emerald-950/30 dark:border-emerald-800 font-bold text-xs rounded-2xl gap-2 disabled:opacity-50 cursor-pointer"
             >
               <CreditCard className="w-3.5 h-3.5" />
               Cobrar Mesa (Total: S/ {totalAmount.toFixed(2)})

@@ -127,22 +127,22 @@ export default function TableHistoryPage() {
           </button>
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
-              <Link href="/dashboard/tables" className="hover:text-purple-600 transition-colors">
+              <Link href="/dashboard/tables" className="hover:text-[#F39200] transition-colors">
                 Mesas
               </Link>
               <span>/</span>
               <span className="text-zinc-600 dark:text-zinc-300">Mesa {table.label}</span>
               <span>/</span>
-              <span className="text-purple-600 dark:text-purple-400 font-bold">Historial</span>
+              <span className="text-[#874800] dark:text-[#FDBA74] font-bold">Historial</span>
             </div>
-            <h1 className="text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight mt-0.5">
+            <h1 className="text-2xl font-black text-[#1A1A1A] dark:text-[#F8F5EE] tracking-tight mt-0.5">
               Historial de Ventas — Mesa {table.label}
             </h1>
           </div>
         </div>
 
         {/* Date Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto bg-zinc-100 dark:bg-zinc-800/60 p-1.5 rounded-2xl shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto bg-[#ECE8DE] dark:bg-zinc-800/60 p-1.5 rounded-2xl shrink-0">
           {[
             { key: "today", label: "Hoy" },
             { key: "yesterday", label: "Ayer" },
@@ -157,7 +157,7 @@ export default function TableHistoryPage() {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 period === p.key
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-600/20"
+                  ? "bg-[#1A1A1A] text-white dark:bg-[#F8F5EE] dark:text-[#1A1A1A] shadow-sm"
                   : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
             >
@@ -170,12 +170,12 @@ export default function TableHistoryPage() {
       {/* Main Split Layout: Left Master List / Right Detail Panel */}
       {isLoading ? (
         <div className="text-center py-28 space-y-3">
-          <Loader2 className="w-10 h-10 animate-spin text-purple-600 mx-auto" />
+          <Loader2 className="w-10 h-10 animate-spin text-[#F39200] mx-auto" />
           <p className="text-sm font-bold text-zinc-500">Cargando historial de la mesa...</p>
         </div>
       ) : historyItems.length === 0 ? (
-        <div className="text-center py-24 bg-white dark:bg-zinc-900 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl space-y-4 max-w-xl mx-auto shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+        <div className="text-center py-24 bg-white dark:bg-zinc-900 border-2 border-dashed border-[#E5DFD3] dark:border-zinc-800 rounded-3xl space-y-4 max-w-xl mx-auto shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74] flex items-center justify-center mx-auto">
             <Receipt className="w-7 h-7" />
           </div>
           <div className="space-y-1">
@@ -189,7 +189,7 @@ export default function TableHistoryPage() {
           <Button
             onClick={() => setPeriod("all")}
             variant="outline"
-            className="rounded-xl text-xs font-bold border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 cursor-pointer"
+            className="rounded-xl text-xs font-bold border-[#E5DFD3] dark:border-zinc-800 text-[#874800] dark:text-[#FDBA74] cursor-pointer"
           >
             Ver Todo el Historial
           </Button>
@@ -198,23 +198,23 @@ export default function TableHistoryPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT PANEL: Master Sales List */}
           <div
-            className={`lg:col-span-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 shadow-xs space-y-4 ${
+            className={`lg:col-span-5 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-5 shadow-xs space-y-4 ${
               mobileActiveView === "detail" ? "hidden lg:block" : "block"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-zinc-800 pb-3">
               <div>
                 <h3 className="font-extrabold text-sm text-zinc-900 dark:text-zinc-100">
                   Mesa {table.label} — Atenciones Pasadas
                 </h3>
                 <p className="text-xs text-zinc-500 font-medium mt-0.5">
                   {historyItems.length} {historyItems.length === 1 ? "atención" : "atenciones"} ·{" "}
-                  <strong className="text-purple-600 dark:text-purple-400">
+                  <strong className="text-[#874800] dark:text-[#FDBA74]">
                     S/ {totalPeriodAmount.toFixed(2)} total
                   </strong>
                 </p>
               </div>
-              <Badge variant="secondary" className="text-[11px] font-extrabold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 uppercase">
+              <Badge variant="secondary" className="text-[11px] font-extrabold bg-[#F39200]/15 text-[#874800] dark:bg-[#F39200]/20 dark:text-[#FDBA74] uppercase">
                 {period}
               </Badge>
             </div>
@@ -248,8 +248,8 @@ export default function TableHistoryPage() {
                     }}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer relative ${
                       isSelected
-                        ? "bg-purple-100/60 dark:bg-purple-950/60 border-purple-400 dark:border-purple-600 shadow-sm"
-                        : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-purple-300 dark:hover:border-purple-800"
+                        ? "bg-[#F39200]/10 border-[#F39200] shadow-sm"
+                        : "bg-white dark:bg-zinc-900 border-[#E5DFD3] dark:border-zinc-800 hover:border-[#F39200]/60"
                     }`}
                   >
                     {/* Top Row: Time & Amount */}
@@ -258,13 +258,13 @@ export default function TableHistoryPage() {
                         <Clock className="w-3.5 h-3.5 text-zinc-400" />
                         {formattedTime}
                       </span>
-                      <span className="font-black text-base text-purple-700 dark:text-purple-300">
+                      <span className="font-black text-base text-[#874800] dark:text-[#FDBA74]">
                         S/ {item.totalAmount.toFixed(2)}
                       </span>
                     </div>
 
                     {/* Bottom Row: Waiter, Date & Payment Method */}
-                    <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-zinc-100 dark:border-zinc-800/80 text-xs">
+                    <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-[#E5DFD3] dark:border-zinc-800/80 text-xs">
                       <div className="flex items-center gap-2 text-zinc-500 font-medium truncate">
                         <span>{item.waiterName}</span>
                         <span>·</span>
@@ -279,17 +279,17 @@ export default function TableHistoryPage() {
                           </Badge>
                         )}
                         {item.payments && item.payments.length > 1 ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-600 text-white">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#874800] text-white">
                             Dividido ({item.payments.length})
                           </span>
                         ) : (
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                               isYape
-                                ? "bg-purple-600 text-white"
+                                ? "bg-[#F39200] text-white"
                                 : isPlin
-                                ? "bg-cyan-500 text-white"
-                                : "bg-emerald-600 text-white"
+                                ? "bg-cyan-600 text-white"
+                                : "bg-[#059669] text-white"
                             }`}
                           >
                             {isYape ? "Yape" : isPlin ? "Plin" : "Efectivo"}
@@ -326,7 +326,7 @@ export default function TableHistoryPage() {
               <button
                 type="button"
                 onClick={() => setMobileActiveView("list")}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold transition-all mb-2 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#ECE8DE] dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold transition-all mb-2 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Volver a la lista de atenciones</span>
@@ -334,9 +334,9 @@ export default function TableHistoryPage() {
             </div>
 
             {selectedItem ? (
-              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-6">
+              <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-6">
                 {/* 1. Header Details: Time, Date & Waiter */}
-                <div className="space-y-2 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div className="space-y-2 border-b border-[#E5DFD3] dark:border-zinc-800 pb-4">
                   <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">
                     ATENCIÓN SELECCIONADA
                   </span>
@@ -370,12 +370,12 @@ export default function TableHistoryPage() {
                 </div>
 
                 {/* 2. Consumo Table Card */}
-                <div className="bg-zinc-50/60 dark:bg-zinc-800/30 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 space-y-4">
+                <div className="bg-[#FAF8F3] dark:bg-zinc-800/30 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl p-5 space-y-4">
                   <div className="space-y-3 divide-y divide-zinc-100 dark:divide-zinc-800/60">
                     {selectedItem.lines.map((line) => (
                       <div key={line.id} className="pt-3 first:pt-0 flex items-center justify-between text-sm">
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-black flex items-center justify-center text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-lg bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74] font-black flex items-center justify-center text-xs shrink-0">
                             {line.quantity}x
                           </span>
                           <div>
@@ -397,18 +397,18 @@ export default function TableHistoryPage() {
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-zinc-200 dark:border-zinc-700 flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#E5DFD3] dark:border-zinc-700 flex items-center justify-between">
                     <span className="text-xs font-black uppercase tracking-wider text-zinc-400">
                       TOTAL
                     </span>
-                    <span className="text-3xl font-black text-purple-700 dark:text-purple-400 tracking-tight">
+                    <span className="text-3xl font-black text-[#874800] dark:text-[#FDBA74] tracking-tight">
                       S/ {selectedItem.totalAmount.toFixed(2)}
                     </span>
                   </div>
                 </div>
 
                 {/* 3. Pago & Metadatos Card */}
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3">
+                <div className="bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 block">
                       {selectedItem.payments && selectedItem.payments.length > 1
@@ -420,16 +420,16 @@ export default function TableHistoryPage() {
                         selectedItem.payments && selectedItem.payments.length > 1
                           ? "bg-amber-600 text-white"
                           : (selectedItem.payment?.method || "").toUpperCase().includes("YAPE")
-                          ? "bg-purple-600 text-white"
+                          ? "bg-[#F39200] text-white"
                           : (selectedItem.payment?.method || "").toUpperCase().includes("PLIN")
-                          ? "bg-cyan-500 text-white"
-                          : "bg-emerald-600 text-white"
+                          ? "bg-cyan-600 text-white"
+                          : "bg-[#059669] text-white"
                       }`}
                     >
                       {selectedItem.payments && selectedItem.payments.length > 1
                         ? "Dividido 🔀"
                         : (selectedItem.payment?.method || "").toUpperCase().includes("YAPE")
-                        ? "Yape 🟣"
+                        ? "Yape 🟠"
                         : (selectedItem.payment?.method || "").toUpperCase().includes("PLIN")
                         ? "Plin 🔵"
                         : "Efectivo 🟢"}
@@ -446,16 +446,16 @@ export default function TableHistoryPage() {
                         return (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 space-y-1 text-xs"
+                            className="p-3 rounded-xl bg-[#FAF8F3] dark:bg-zinc-800/60 border border-[#E5DFD3] dark:border-zinc-700/60 space-y-1 text-xs"
                           >
                             <div className="flex justify-between items-center">
                               <div className="flex items-center gap-1.5 font-extrabold text-zinc-900 dark:text-zinc-100">
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#F39200]/15 text-[#874800] dark:text-[#FDBA74]">
                                   Pago #{idx + 1}
                                 </span>
                                 <span>{pMethodUpper}</span>
                               </div>
-                              <span className="font-black text-purple-700 dark:text-purple-300 text-sm">
+                              <span className="font-black text-[#874800] dark:text-[#FDBA74] text-sm">
                                 S/ {p.amount.toFixed(2)}
                               </span>
                             </div>
@@ -508,8 +508,8 @@ export default function TableHistoryPage() {
                       {(selectedItem.payment?.reference || selectedItem.payment?.securityCode) && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                           {selectedItem.payment?.reference && (
-                            <div className="p-3 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
-                              <Hash className="w-4 h-4 text-purple-600 shrink-0" />
+                            <div className="p-3 bg-[#FAF8F3] dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
+                              <Hash className="w-4 h-4 text-[#F39200] shrink-0" />
                               <div>
                                 <span className="text-[10px] text-zinc-400 block font-semibold">Nro. de Operación</span>
                                 <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -520,8 +520,8 @@ export default function TableHistoryPage() {
                           )}
 
                           {selectedItem.payment?.securityCode && (
-                            <div className="p-3 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
-                              <Lock className="w-4 h-4 text-purple-600 shrink-0" />
+                            <div className="p-3 bg-[#FAF8F3] dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs">
+                              <Lock className="w-4 h-4 text-[#F39200] shrink-0" />
                               <div>
                                 <span className="text-[10px] text-zinc-400 block font-semibold">Código de Seguridad</span>
                                 <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -531,8 +531,8 @@ export default function TableHistoryPage() {
                             </div>
                           )}
                           {selectedItem.payment?.operationDate && (
-                            <div className="p-3 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs col-span-2">
-                              <Calendar className="w-4 h-4 text-purple-600 shrink-0" />
+                            <div className="p-3 bg-[#FAF8F3] dark:bg-zinc-800/60 rounded-xl flex items-center gap-2 text-xs col-span-2">
+                              <Calendar className="w-4 h-4 text-[#F39200] shrink-0" />
                               <div>
                                 <span className="text-[10px] text-zinc-400 block font-semibold">Fecha / Hora de Operación</span>
                                 <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
@@ -568,7 +568,7 @@ export default function TableHistoryPage() {
                       })) : undefined,
                       lines: selectedItem.lines,
                     })}
-                    className="w-full bg-[#160B29] hover:bg-[#251345] text-white font-extrabold text-sm py-3.5 rounded-2xl gap-2 shadow-lg shadow-[#160B29]/20 cursor-pointer"
+                    className="w-full bg-[#1A1A1A] hover:bg-[#2E2E2E] text-white font-extrabold text-sm py-3.5 rounded-2xl gap-2 shadow-lg shadow-black/10 cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Reimprimir comprobante de pago</span>
@@ -576,7 +576,7 @@ export default function TableHistoryPage() {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-24 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 space-y-2">
+              <div className="text-center py-24 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-8 space-y-2">
                 <p className="text-sm font-semibold text-zinc-500">
                   Selecciona una atención de la lista para ver sus detalles completos.
                 </p>

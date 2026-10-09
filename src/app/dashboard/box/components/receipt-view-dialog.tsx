@@ -41,7 +41,7 @@ export const ReceiptViewDialog: React.FC<ReceiptViewDialogProps> = ({
         <div className="space-y-3 p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-xs">
           <div className="flex justify-between items-center pb-2 border-b border-zinc-200 dark:border-zinc-700">
             <span className="text-zinc-500 font-bold">Total Cobrado:</span>
-            <span className="text-base font-black text-purple-600 dark:text-purple-400">
+            <span className="text-base font-black text-[#874800] dark:text-[#F39200]">
               S/ {comanda.total.toFixed(2)}
             </span>
           </div>
@@ -74,7 +74,7 @@ export const ReceiptViewDialog: React.FC<ReceiptViewDialogProps> = ({
                     </span>
                     {pm.reference && <span className="text-[10px] text-zinc-400 font-mono">Ref: {pm.reference}</span>}
                   </div>
-                  <span className="font-black text-purple-700 dark:text-purple-300">
+                  <span className="font-black text-[#874800] dark:text-[#F39200]">
                     S/ {pm.amount.toFixed(2)}
                   </span>
                 </div>
