@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Eye, Printer, Layers, FileText } from "lucide-react"
+import { Eye, Printer, Layers, FileText, User } from "lucide-react"
 import { ClosedComanda, PaymentMethod } from "@/types"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -86,8 +86,22 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
             )}
           </div>
 
-          <div className="text-xs text-zinc-500 font-medium">
-            Mozo: <span className="font-bold text-zinc-700 dark:text-zinc-300">{comanda.waiter}</span> • {timeFormatted} {dateFormatted}
+          <div className="text-xs text-zinc-500 font-medium flex items-center gap-2 flex-wrap">
+            <span>
+              Mozo: <span className="font-bold text-zinc-700 dark:text-zinc-300">{comanda.waiter}</span>
+            </span>
+            {(comanda.customerName || comanda.customer?.name) && (
+              <>
+                <span>•</span>
+                <span className="flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-300">
+                  <User className="w-3 h-3 text-[#F39200]" />
+                  {comanda.customerName || comanda.customer?.name}
+                  {(comanda.customerDni || comanda.customer?.dni) ? ` (${comanda.customerDni || comanda.customer?.dni})` : ""}
+                </span>
+              </>
+            )}
+            <span>•</span>
+            <span>{timeFormatted} {dateFormatted}</span>
           </div>
 
           {/* Dish lines summary */}

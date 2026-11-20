@@ -21,6 +21,7 @@ import {
   createTableApi,
   deleteTableApi,
   openTableApi,
+  updateTableCustomerApi,
   addRoundApi,
   closeTableApi,
   combineTablesApi,
@@ -42,7 +43,11 @@ interface TablesState {
   setSelectedFloorId: (floorId: number) => void
   setActiveTableId: (tableId: number | null) => void
   setSubview: (subview: TableSubview) => void
-  openTable: (tableId: number, waiter: string) => void
+  openTable: (
+    tableId: number,
+    waiter: string,
+    customer?: { dni: string; name: string; phone?: string; email?: string }
+  ) => void
   updateTableStatus: (tableId: number, status: TableStatus) => void
   addDraftLine: (
     tableId: number,
@@ -71,7 +76,16 @@ interface TablesState {
   addFloorAsync: (token: string, name: string) => Promise<boolean>
   addTableAsync: (token: string, label: string, floorId: number) => Promise<boolean>
   deleteTableAsync: (token: string, id: number) => Promise<{ success: boolean; error?: string }>
-  openTableAsync: (token: string, tableId: number) => Promise<void>
+  openTableAsync: (
+    token: string,
+    tableId: number,
+    customer?: { dni: string; name: string; phone?: string; email?: string }
+  ) => Promise<boolean>
+  updateTableCustomerAsync: (
+    token: string,
+    tableId: number,
+    customer: { dni: string; name: string; phone?: string; email?: string }
+  ) => Promise<boolean>
   confirmRoundAsync: (token: string, tableId: number, customDailyMenuPrice?: number) => Promise<boolean>
   closeTableOrderAsync: (
     token: string,
@@ -112,23 +126,49 @@ export const useTables = create<TablesState>((set, get) => ({
 
   setSubview: (subview) => set({ subview }),
 
-  openTable: (tableId, waiter) => {
+  openTable: (tableId, waiter, customer) => {
     set((state) => {
+      const customerObj = customer
+        ? {
+            dni: customer.dni,
+            name: customer.name,
+            phone: customer.phone,
+            email: customer.email,
+          }
+        : undefined
+
       const updatedTables = state.tables.map((t) =>
         t.id === tableId
-          ? { ...t, status: "ocupada" as TableStatus, waiter }
+          ? {
+              ...t,
+              status: "ocupada" as TableStatus,
+              waiter,
+              customer: customerObj || t.customer,
+              customerName: customer?.name || t.customerName,
+              customerDni: customer?.dni || t.customerDni,
+            }
           : t
       )
       const existingOrder = state.orders[tableId]
       const newOrders = {
         ...state.orders,
-        [tableId]: existingOrder || {
-          tableId,
-          waiter,
-          rounds: [],
-          draftLines: [],
-          openedAt: new Date(),
-        },
+        [tableId]: existingOrder
+          ? {
+              ...existingOrder,
+              customer: customerObj || existingOrder.customer,
+              customerName: customer?.name || existingOrder.customerName,
+              customerDni: customer?.dni || existingOrder.customerDni,
+            }
+          : {
+              tableId,
+              waiter,
+              customer: customerObj,
+              customerName: customer?.name,
+              customerDni: customer?.dni,
+              rounds: [],
+              draftLines: [],
+              openedAt: new Date(),
+            },
       }
       return {
         tables: updatedTables,
@@ -362,6 +402,9 @@ export const useTables = create<TablesState>((set, get) => ({
         tableLabel: table.label,
         floorName: floor?.name || "Piso 1",
         waiter: order.waiter,
+        customer: order.customer || table.customer,
+        customerName: order.customerName || table.customerName,
+        customerDni: order.customerDni || table.customerDni,
         lines: allLines,
         total,
         closedAt: new Date(),
@@ -370,7 +413,14 @@ export const useTables = create<TablesState>((set, get) => ({
 
       const updatedTables = state.tables.map((t) =>
         t.id === tableId
-          ? { ...t, status: "libre" as TableStatus, waiter: undefined }
+          ? {
+              ...t,
+              status: "libre" as TableStatus,
+              waiter: undefined,
+              customer: undefined,
+              customerName: undefined,
+              customerDni: undefined,
+            }
           : t
       )
 
@@ -465,6 +515,9 @@ export const useTables = create<TablesState>((set, get) => ({
           mergedOrders[t.id] = {
             tableId: t.id,
             waiter: t.waiter || "Garzón",
+            customer: t.customer || t.activeOrder.customer,
+            customerName: t.customerName || t.activeOrder.customerName || t.customer?.name,
+            customerDni: t.customerDni || t.activeOrder.customerDni || t.customer?.dni,
             openedAt: t.activeOrder.openedAt,
             totalAmount: t.activeOrder.totalAmount || 0,
             rounds: t.activeOrder.rounds.map((r) => ({
@@ -547,15 +600,45 @@ export const useTables = create<TablesState>((set, get) => ({
     }
   },
 
-  openTableAsync: async (token, tableId) => {
+  openTableAsync: async (token, tableId, customer) => {
     try {
-      const updatedTable = await openTableApi(token, tableId)
+      const payload = customer
+        ? {
+            customerDni: customer.dni,
+            customerName: customer.name,
+            customerPhone: customer.phone,
+            customerEmail: customer.email,
+          }
+        : undefined
+
+      const updatedTable = await openTableApi(token, tableId, payload)
       set((state) => ({
         tables: state.tables.map((t) => (t.id === tableId ? updatedTable : t)),
         activeTableId: tableId,
       }))
+      return true
     } catch (error) {
       console.error("Error abriendo mesa:", error)
+      return false
+    }
+  },
+
+  updateTableCustomerAsync: async (token, tableId, customer) => {
+    try {
+      const payload = {
+        customerDni: customer.dni,
+        customerName: customer.name,
+        customerPhone: customer.phone,
+        customerEmail: customer.email,
+      }
+      const updatedTable = await updateTableCustomerApi(token, tableId, payload)
+      set((state) => ({
+        tables: state.tables.map((t) => (t.id === tableId ? updatedTable : t)),
+      }))
+      return true
+    } catch (error) {
+      console.error("Error actualizando cliente de la mesa:", error)
+      return false
     }
   },
 
@@ -685,6 +768,19 @@ export const useTables = create<TablesState>((set, get) => ({
         }
       })
 
+      const table = get().tables.find((t) => t.id === tableId)
+      const order = get().orders[tableId]
+      const cName =
+        table?.customerName ||
+        table?.customer?.name ||
+        order?.customerName ||
+        order?.customer?.name
+      const cDni =
+        table?.customerDni ||
+        table?.customer?.dni ||
+        order?.customerDni ||
+        order?.customer?.dni
+
       const closePayload: any = {
         method: mappedMethod,
         reference: reference?.trim() || undefined,
@@ -694,6 +790,8 @@ export const useTables = create<TablesState>((set, get) => ({
         lines: formattedLines,
         receivedAmount: receivedAmount != null ? Number(receivedAmount) : undefined,
         changeAmount: changeAmount != null ? Number(changeAmount) : undefined,
+        customerName: cName || undefined,
+        customerDni: cDni || undefined,
       }
 
       if (formattedPayments && formattedPayments.length > 1) {
@@ -714,7 +812,16 @@ export const useTables = create<TablesState>((set, get) => ({
 
       set((state) => {
         const updatedTables = state.tables.map((t) =>
-          t.id === tableId ? { ...t, status: "libre" as TableStatus, waiter: undefined } : t
+          t.id === tableId
+            ? {
+                ...t,
+                status: "libre" as TableStatus,
+                waiter: undefined,
+                customer: undefined,
+                customerName: undefined,
+                customerDni: undefined,
+              }
+            : t
         )
         const newOrders = { ...state.orders }
         delete newOrders[tableId]

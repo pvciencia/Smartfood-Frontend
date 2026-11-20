@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Plus, Layers, Search, Filter, Trash2, Unlink, AlertTriangle, X, Check } from "lucide-react"
 import { Table, Floor, TableOrder, TableStatus } from "@/types/table"
 import { TableCard } from "./table-card"
@@ -31,8 +32,14 @@ export const TableGrid: React.FC<TableGridProps> = ({
   onAddFloorClick,
   onDeleteTableClick,
 }) => {
-  const { token } = useAuth()
-  const { combineTablesAsync, uncombineTableAsync } = useTables()
+  const router = useRouter()
+  const { token, user } = useAuth()
+  const {
+    combineTablesAsync,
+    uncombineTableAsync,
+    openTableAsync,
+    openTable,
+  } = useTables()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [statusFilter, setStatusFilter] = useState<"all" | "disponible" | "ocupada">("all")

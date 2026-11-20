@@ -9,16 +9,30 @@ interface TableDetailViewProps {
   table: Table
   order: TableOrder
   onOpenPayment: () => void
+  onEditCustomer?: () => void
 }
 
 export const TableDetailView: React.FC<TableDetailViewProps> = ({
   table,
   order,
+  onOpenPayment,
+  onEditCustomer,
 }) => {
   const rounds = order.rounds || []
   const [selectedRoundIndex, setSelectedRoundIndex] = useState<number>(
     rounds.length > 0 ? rounds.length - 1 : 0
   )
+
+  const customerName =
+    table.customerName ||
+    table.customer?.name ||
+    order.customerName ||
+    order.customer?.name
+  const customerDni =
+    table.customerDni ||
+    table.customer?.dni ||
+    order.customerDni ||
+    order.customer?.dni
 
   // Calculate accumulated total across all rounds
   const totalAccumulated = rounds.reduce((sum, round) => {
@@ -53,12 +67,28 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
           </div>
         </div>
 
-        {/* Waiter info & Rounds indicator */}
-        <div className="flex items-center gap-3 text-xs text-zinc-500 font-medium">
+        {/* Waiter & Customer info */}
+        <div className="flex items-center gap-2.5 text-xs text-zinc-500 font-medium flex-wrap">
           <span className="flex items-center gap-1">
             <User className="w-3.5 h-3.5 text-zinc-400" />
             Mozo: <span className="font-bold text-zinc-700 dark:text-zinc-300">{order.waiter || table.waiter || "Garzón"}</span>
           </span>
+
+          <span className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold">
+            <User className="w-3 h-3 text-[#F39200]" />
+            Cliente: <span className="font-bold">{customerName || "Público General"}</span>
+            {customerDni ? ` · ${customerDni}` : ""}
+            {onEditCustomer && (
+              <button
+                type="button"
+                onClick={onEditCustomer}
+                className="ml-1 text-[11px] underline text-[#874800] dark:text-[#FDBA74] hover:text-[#F39200] cursor-pointer"
+              >
+                Cambiar
+              </button>
+            )}
+          </span>
+
           {rounds.length > 1 && (
             <span className="text-[#874800] dark:text-[#FDBA74] font-bold">
               • {rounds.length} rondas
@@ -138,13 +168,14 @@ export const TableDetailView: React.FC<TableDetailViewProps> = ({
           </Link>
 
           {/* Cobrar Mesa */}
-          <Link
-            href={`/dashboard/tables/${table.id}/payment`}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-[#059669]/25 active:scale-95 transition-all text-center"
+          <button
+            type="button"
+            onClick={onOpenPayment}
+            className="flex-1 py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-[#059669]/25 active:scale-95 transition-all text-center cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Cobrar · S/ {totalAccumulated.toFixed(2)}</span>
-          </Link>
+          </button>
         </div>
       </div>
     </div>

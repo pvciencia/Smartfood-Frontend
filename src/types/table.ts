@@ -17,6 +17,18 @@ export interface SourceTable {
   floorId: number
 }
 
+export interface Customer {
+  id?: number
+  dni: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: string | Date
+  updatedAt?: string | Date
+}
+
+export type ReceiptType = "BOLETA" | "FACTURA" | "NOTA"
+
 export interface Table {
   id: number
   label: string
@@ -27,6 +39,10 @@ export interface Table {
   parentTableLabel?: string
   joinedTables?: { id: number; label: string }[]
   waiter?: string
+  customer?: Customer
+  customerName?: string
+  customerDni?: string
+  receiptType?: ReceiptType
   sourceTables?: SourceTable[]
   activeOrder?: TableOrder
 }
@@ -106,6 +122,10 @@ export interface Round {
 export interface TableOrder {
   tableId: number
   waiter: string
+  customer?: Customer
+  customerName?: string
+  customerDni?: string
+  receiptType?: ReceiptType
   rounds: Round[]
   draftLines: OrderLine[]
   openedAt?: Date | string
@@ -124,6 +144,7 @@ export interface PaymentInfo {
   operationDate?: string
   paymentDate?: string
   paymentTime?: string
+  receiptType?: ReceiptType
   payments?: PaymentDetailItem[]
 }
 
@@ -133,6 +154,10 @@ export interface ClosedComanda {
   tableLabel: string
   floorName: string
   waiter: string
+  customer?: Customer
+  customerName?: string
+  customerDni?: string
+  receiptType?: ReceiptType
   cashierName?: string
   isGrouped?: boolean
   lines: OrderLine[]

@@ -66,6 +66,9 @@ export async function printComandaTicket(
  */
 export async function printPaymentReceipt(item: {
   tableLabel: string
+  customerName?: string
+  customerDni?: string
+  receiptType?: "BOLETA" | "FACTURA" | "NOTA"
   closedAt: string | Date
   totalAmount: number
   waiterName: string
@@ -98,6 +101,9 @@ export async function printPaymentReceipt(item: {
 }): Promise<boolean> {
   const data: ThermalTicketData = {
     tableLabel: item.tableLabel,
+    customerName: item.customerName,
+    customerDni: item.customerDni,
+    receiptType: item.receiptType,
     closedAt: item.closedAt,
     totalAmount: item.totalAmount,
     waiterName: item.waiterName || "Mozo",

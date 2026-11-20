@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ShoppingCart,
   Boxes,
+  BarChart3,
 } from "lucide-react"
 import { useAuth } from "@/app/auth/useAuth"
 
@@ -39,7 +40,7 @@ const navItems: NavItem[] = [
   { label: "Mesas", href: "/dashboard/tables", icon: LayoutGrid },
   { label: "Carta", href: "/dashboard/menu", icon: QrCode },
   { label: "Productos", href: "/dashboard/products", icon: Package },
-  { label: "Caja", href: "/dashboard/box", icon: Banknote },
+  { label: "Reportes", href: "/dashboard/reports", icon: BarChart3 },
   { label: "Usuarios", href: "/dashboard/users", icon: Users, adminOnly: true },
 ]
 

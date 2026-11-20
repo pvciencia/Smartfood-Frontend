@@ -161,6 +161,17 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
 
       printPaymentReceipt({
         tableLabel: table.label,
+        customerName:
+          table.customerName ||
+          table.customer?.name ||
+          order?.customerName ||
+          order?.customer?.name ||
+          "Público General",
+        customerDni:
+          table.customerDni ||
+          table.customer?.dni ||
+          order?.customerDni ||
+          order?.customer?.dni,
         closedAt: now,
         totalAmount,
         waiterName: table.waiter || "Mozo",
@@ -239,6 +250,12 @@ export const TablePaymentModal: React.FC<TablePaymentModalProps> = ({
                     </span>
                   </>
                 )}
+                <span>•</span>
+                <span className="flex items-center gap-1 font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded-lg">
+                  <User className="w-3.5 h-3.5 text-[#F39200]" />
+                  Cliente: {table.customerName || table.customer?.name || order?.customerName || "Público General"}
+                  {(table.customerDni || order?.customerDni) ? ` (${table.customerDni || order?.customerDni})` : ""}
+                </span>
               </div>
             </div>
           </div>

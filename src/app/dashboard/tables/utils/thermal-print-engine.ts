@@ -33,6 +33,9 @@ export interface ThermalTicketPayment {
 
 export interface ThermalTicketData {
   tableLabel: string
+  customerName?: string
+  customerDni?: string
+  receiptType?: "BOLETA" | "FACTURA" | "NOTA"
   closedAt: string | Date
   totalAmount: number
   waiterName: string
@@ -382,13 +385,69 @@ export function buildTicketHtml(data: ThermalTicketData): string {
     <body>
       <div class="ticket-container">
         <div class="center bold title uppercase">RESTAURANTE ANTICUCHERÍA MATÍAS</div>
-        <div class="center bold uppercase">NOTA DE VENTA</div>
+        <div class="center bold uppercase">
+          ${
+            data.receiptType === "FACTURA"
+              ? "FACTURA ELECTRÓNICA"
+              : data.receiptType === "BOLETA"
+              ? "BOLETA DE VENTA ELECTRÓNICA"
+              : "NOTA DE VENTA"
+          }
+        </div>
+        <div class="center bold uppercase" style="font-size: 10px; margin-top: 1px;">
+          ${
+            data.receiptType === "FACTURA"
+              ? `R.U.C. 20608542911 · F001-000${escapeHtml(data.tableLabel)}`
+              : data.receiptType === "BOLETA"
+              ? `R.U.C. 20608542911 · B001-000${escapeHtml(data.tableLabel)}`
+              : `TICKET NV01-000${escapeHtml(data.tableLabel)}`
+          }
+        </div>
         <div class="double-separator"></div>
 
         <div class="two-col bold">
           <span class="uppercase"><b>MESA:</b></span>
           <span class="bold uppercase">${escapeHtml(data.tableLabel).toUpperCase()}</span>
         </div>
+        ${
+          data.receiptType === "FACTURA"
+            ? `
+          <div class="two-col bold">
+            <span class="uppercase"><b>RUC:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerDni || "")}</span>
+          </div>
+          <div class="two-col bold">
+            <span class="uppercase"><b>RAZÓN SOCIAL:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerName || "EMPRESA").toUpperCase()}</span>
+          </div>
+        `
+            : data.receiptType === "BOLETA"
+            ? `
+          <div class="two-col bold">
+            <span class="uppercase"><b>DNI:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerDni || "00000000")}</span>
+          </div>
+          <div class="two-col bold">
+            <span class="uppercase"><b>CLIENTE:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerName || "CLIENTE").toUpperCase()}</span>
+          </div>
+        `
+            : `
+          <div class="two-col bold">
+            <span class="uppercase"><b>CLIENTE:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerName || "PÚBLICO GENERAL").toUpperCase()}</span>
+          </div>
+          ${
+            data.customerDni && data.customerDni !== "00000000"
+              ? `
+          <div class="two-col bold">
+            <span class="uppercase"><b>DNI / RUC:</b></span>
+            <span class="bold uppercase">${escapeHtml(data.customerDni)}</span>
+          </div>`
+              : ""
+          }
+        `
+        }
         <div class="two-col bold">
           <span class="uppercase"><b>ATENDIDO POR:</b></span>
           <span class="bold uppercase">${escapeHtml(data.waiterName || "Mozo").toUpperCase()}</span>
@@ -416,10 +475,30 @@ export function buildTicketHtml(data: ThermalTicketData): string {
         ${linesHtml}
 
         <div class="double-separator"></div>
-        <div class="two-col total-highlight">
-          <span>TOTAL PAGADO:</span>
-          <span>S/ ${(data.totalAmount || 0).toFixed(2)}</span>
-        </div>
+        ${
+          data.receiptType === "FACTURA" || data.receiptType === "BOLETA"
+            ? `
+          <div class="two-col bold" style="font-size: 11px;">
+            <span>OP. GRAVADA:</span>
+            <span>S/ ${((data.totalAmount || 0) / 1.18).toFixed(2)}</span>
+          </div>
+          <div class="two-col bold" style="font-size: 11px;">
+            <span>I.G.V. (18%):</span>
+            <span>S/ ${((data.totalAmount || 0) - (data.totalAmount || 0) / 1.18).toFixed(2)}</span>
+          </div>
+          <div class="double-separator"></div>
+          <div class="two-col total-highlight">
+            <span>TOTAL A PAGAR:</span>
+            <span>S/ ${(data.totalAmount || 0).toFixed(2)}</span>
+          </div>
+        `
+            : `
+          <div class="two-col total-highlight">
+            <span>TOTAL PAGADO:</span>
+            <span>S/ ${(data.totalAmount || 0).toFixed(2)}</span>
+          </div>
+        `
+        }
 
         ${paymentHtml}
 

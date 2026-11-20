@@ -56,9 +56,32 @@ export async function deleteTableApi(token: string, id: number): Promise<void> {
   })
 }
 
-export async function openTableApi(token: string, tableId: number): Promise<Table> {
+export interface OpenTablePayload {
+  customerDni?: string
+  customerName?: string
+  customerPhone?: string
+  customerEmail?: string
+}
+
+export async function openTableApi(
+  token: string,
+  tableId: number,
+  payload?: OpenTablePayload
+): Promise<Table> {
   return fetchWithAuth(`${API_URL}/tables/${tableId}/open`, token, {
     method: "POST",
+    body: payload ? JSON.stringify(payload) : undefined,
+  })
+}
+
+export async function updateTableCustomerApi(
+  token: string,
+  tableId: number,
+  payload: OpenTablePayload
+): Promise<Table> {
+  return fetchWithAuth(`${API_URL}/tables/${tableId}/customer`, token, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
   })
 }
 

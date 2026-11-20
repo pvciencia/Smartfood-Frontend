@@ -552,6 +552,8 @@ export default function TableHistoryPage() {
                   <Button
                     onClick={() => printPaymentReceipt({
                       tableLabel: table.label,
+                      customerName: (selectedItem as any).customerName || (selectedItem as any).customer?.name,
+                      customerDni: (selectedItem as any).customerDni || (selectedItem as any).customer?.dni,
                       closedAt: selectedItem.closedAt,
                       totalAmount: selectedItem.totalAmount,
                       waiterName: selectedItem.waiterName,

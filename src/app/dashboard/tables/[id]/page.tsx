@@ -8,18 +8,25 @@ import { toast } from "sonner"
 import { useTables } from "@/app/dashboard/tables/useTables"
 import { useAuth } from "@/app/auth/useAuth"
 import { TableDetailView } from "../components/table-detail-view"
-import { TablePaymentModal } from "../components/table-payment-modal"
-import { TableOrder } from "@/types/table"
+import { CustomerAssignDialog } from "../components/customer-assign-dialog"
+import { TableOrder, ReceiptType } from "@/types/table"
 
 export default function TableDetailPage() {
   const params = useParams()
   const router = useRouter()
   const tableId = Number(params.id)
   const [isMounted, setIsMounted] = useState(false)
-  const [isPaymentOpen, setIsPaymentOpen] = useState(false)
+  const [isCustomerModalForPayment, setIsCustomerModalForPayment] = useState(false)
+  const [isEditCustomerOpen, setIsEditCustomerOpen] = useState(false)
 
   const { token } = useAuth()
-  const { tables, orders, closeTableOrder, closeTableOrderAsync, fetchData } = useTables()
+  const {
+    tables,
+    orders,
+    openTable,
+    updateTableCustomerAsync,
+    fetchData,
+  } = useTables()
 
   useEffect(() => {
     setIsMounted(true)
@@ -90,12 +97,12 @@ export default function TableDetailPage() {
   if (!order || !hasRounds) {
     return (
       <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto space-y-6">
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 text-center space-y-4 shadow-sm">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-            Mesa {table.label} ({table.status})
+        <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-[#E5DFD3] dark:border-zinc-800 rounded-3xl p-8 space-y-4 shadow-sm">
+          <h2 className="text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
+            Mesa {table.label} sin consumos activos
           </h2>
-          <p className="text-sm text-zinc-500">
-            No hay comandas registradas en esta mesa todavía.
+          <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+            Esta mesa se encuentra abierta pero aún no tiene rondas enviadas a cocina.
           </p>
           <Link
             href={`/dashboard/tables/${table.id}/select-products`}
@@ -108,38 +115,53 @@ export default function TableDetailPage() {
     )
   }
 
-  // Total amount calculation across all rounds
-  const totalAmount = rounds.reduce((sum, round) => {
-    return (
-      sum + round.lines.reduce((rSum, line) => rSum + line.price * line.qty, 0)
-    )
-  }, 0)
-
-  const handleCloseOrder = async (paymentInfo: any) => {
+  // Handle flow when clicking "Cobrar": prompts customer/comprobante modal then sends to payment page
+  const handleConfirmCustomerAndGoToPayment = async (data: {
+    dni: string
+    name: string
+    phone?: string
+    email?: string
+    receiptType: ReceiptType
+  }) => {
     if (token) {
-      const allLines = rounds.flatMap((r) => r.lines)
-      await closeTableOrderAsync(
-        token,
-        table.id,
-        paymentInfo.method,
-        paymentInfo.reference,
-        paymentInfo.securityCode,
-        paymentInfo.operationDate,
-        totalAmount,
-        allLines,
-        paymentInfo.received,
-        paymentInfo.change
-      )
-      setIsPaymentOpen(false)
-      toast.success(`Mesa ${table.label} cobrada y cerrada exitosamente`)
-      router.push("/dashboard/tables")
-      return
+      await updateTableCustomerAsync(token, table.id, {
+        dni: data.dni,
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+      })
     }
+    openTable(table.id, table.waiter || "Garzón", {
+      dni: data.dni,
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+    })
+    try {
+      localStorage.setItem(`table_${table.id}_receipt_type`, data.receiptType)
+    } catch {}
+    setIsCustomerModalForPayment(false)
+    router.push(`/dashboard/tables/${table.id}/payment`)
+  }
 
-    closeTableOrder(table.id, paymentInfo)
-    setIsPaymentOpen(false)
-    toast.success(`Mesa ${table.label} cobrada y cerrada exitosamente`)
-    router.push("/dashboard/tables")
+  const handleUpdateCustomer = async (cust: {
+    dni: string
+    name: string
+    phone?: string
+    email?: string
+    receiptType: ReceiptType
+  }) => {
+    if (token) {
+      await updateTableCustomerAsync(token, table.id, cust)
+      toast.success(`Cliente actualizado: ${cust.name}`)
+      fetchData(token)
+    } else {
+      toast.success(`Cliente actualizado: ${cust.name}`)
+    }
+    try {
+      localStorage.setItem(`table_${table.id}_receipt_type`, cust.receiptType)
+    } catch {}
+    setIsEditCustomerOpen(false)
   }
 
   return (
@@ -147,17 +169,39 @@ export default function TableDetailPage() {
       <TableDetailView
         table={table}
         order={order}
-        onOpenPayment={() => setIsPaymentOpen(true)}
+        onOpenPayment={() => setIsCustomerModalForPayment(true)}
+        onEditCustomer={() => setIsEditCustomerOpen(true)}
       />
 
-      {/* Payment Process Modal */}
-      <TablePaymentModal
-        table={table}
-        order={order}
-        totalAmount={totalAmount}
-        isOpen={isPaymentOpen}
-        onClose={() => setIsPaymentOpen(false)}
-        onCloseOrder={handleCloseOrder}
+      {/* Customer & Comprobante Modal Triggered On Cobrar */}
+      <CustomerAssignDialog
+        isOpen={isCustomerModalForPayment}
+        tableLabel={`Mesa ${table.label}`}
+        onClose={() => setIsCustomerModalForPayment(false)}
+        onConfirm={handleConfirmCustomerAndGoToPayment}
+        title="Datos para Cobro y Comprobante"
+        confirmButtonText="Continuar al Pago"
+        initialData={{
+          dni: order?.customerDni || table.customerDni,
+          name: order?.customerName || table.customerName,
+          receiptType: (table.customerDni?.length === 11 ? "FACTURA" : "BOLETA"),
+        }}
+      />
+
+      {/* Edit Customer Modal */}
+      <CustomerAssignDialog
+        isOpen={isEditCustomerOpen}
+        tableLabel={`Mesa ${table.label}`}
+        onClose={() => setIsEditCustomerOpen(false)}
+        onConfirm={handleUpdateCustomer}
+        isEditMode={true}
+        title="Modificar Cliente / Comprobante"
+        confirmButtonText="Guardar Cambios"
+        initialData={{
+          dni: order?.customerDni || table.customerDni,
+          name: order?.customerName || table.customerName,
+          receiptType: (table.customerDni?.length === 11 ? "FACTURA" : "BOLETA"),
+        }}
       />
     </div>
   )

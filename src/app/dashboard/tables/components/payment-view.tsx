@@ -27,9 +27,10 @@ import {
   Coins,
   ArrowRight,
   RotateCcw,
+  Edit3,
 } from "lucide-react"
 import { toast } from "sonner"
-import { Table, TableOrder, Floor, PaymentMethod, PaymentInfo, OrderLine, PaymentDetailItem } from "@/types/table"
+import { Table, TableOrder, Floor, PaymentMethod, PaymentInfo, OrderLine, PaymentDetailItem, ReceiptType } from "@/types/table"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -37,7 +38,9 @@ import { parseYapeReceipt } from "./yape-ocr-helper"
 import { parsePlinReceipt } from "./plin-ocr-helper"
 import { printPaymentReceipt } from "../utils/print-ticket"
 import { SplitPaymentDialog } from "./split-payment-dialog"
+import { CustomerAssignDialog } from "./customer-assign-dialog"
 import { useAuth } from "@/app/auth/useAuth"
+import { useTables } from "../useTables"
 
 interface PaymentViewProps {
   table: Table
@@ -57,6 +60,31 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
   onCloseOrder,
 }) => {
   const router = useRouter()
+  const { token } = useAuth()
+  const { updateTableCustomerAsync } = useTables()
+
+  // Receipt and Customer Identification States
+  const [receiptType, setReceiptType] = useState<ReceiptType>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem(`table_${table.id}_receipt_type`) as ReceiptType
+      if (saved && (saved === "BOLETA" || saved === "FACTURA" || saved === "NOTA")) return saved
+    }
+    if (table.receiptType) return table.receiptType
+    if (order?.receiptType) return order.receiptType
+    const dni = table.customerDni || order?.customerDni || table.customer?.dni
+    if (dni && dni.length === 11) return "FACTURA"
+    if (dni && dni.length === 8) return "BOLETA"
+    return "NOTA"
+  })
+
+  const [customerName, setCustomerName] = useState<string>(
+    table.customerName || table.customer?.name || order?.customerName || order?.customer?.name || ""
+  )
+  const [customerDni, setCustomerDni] = useState<string>(
+    table.customerDni || table.customer?.dni || order?.customerDni || order?.customer?.dni || ""
+  )
+  const [isCustomerModalOpen, setIsCustomerModalOpen] = useState<boolean>(false)
+
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>("efectivo")
   const [receivedAmount, setReceivedAmount] = useState<string>("")
   const [reference, setReference] = useState<string>("")
@@ -84,6 +112,9 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
     totalAmount: number
     waiterName: string
     cashierName: string
+    customerName?: string
+    customerDni?: string
+    receiptType?: ReceiptType
     payment: PaymentInfo
     payments: PaymentDetailItem[]
     lines: {
@@ -275,10 +306,39 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
 
     setIsSubmitting(true)
 
+    const effectiveCustomerName =
+      customerName ||
+      table.customerName ||
+      table.customer?.name ||
+      order?.customerName ||
+      order?.customer?.name ||
+      ""
+    const effectiveCustomerDni =
+      customerDni ||
+      table.customerDni ||
+      table.customer?.dni ||
+      order?.customerDni ||
+      order?.customer?.dni ||
+      ""
+
+    if (token && (effectiveCustomerName || effectiveCustomerDni)) {
+      try {
+        await updateTableCustomerAsync(token, table.id, {
+          name: effectiveCustomerName,
+          dni: effectiveCustomerDni,
+        })
+      } catch (err) {
+        console.warn("Could not sync customer during payment:", err)
+      }
+    }
+
     // Trigger Print Receipt if checked
     if (shouldPrint) {
       printPaymentReceipt({
         tableLabel: table.label,
+        customerName: effectiveCustomerName,
+        customerDni: effectiveCustomerDni,
+        receiptType,
         closedAt: new Date(now),
         totalAmount,
         waiterName: table.waiter || "Mozo",
@@ -321,6 +381,9 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
           totalAmount,
           waiterName: table.waiter || "Mozo",
           cashierName,
+          customerName: effectiveCustomerName,
+          customerDni: effectiveCustomerDni,
+          receiptType,
           payment: consolidatedPaymentInfo,
           payments: allFinalPayments,
           lines: mergedLines.map((l) => ({
@@ -344,6 +407,9 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
     if (!completedSummary) return
     printPaymentReceipt({
       tableLabel: completedSummary.tableLabel,
+      customerName: completedSummary.customerName,
+      customerDni: completedSummary.customerDni,
+      receiptType: completedSummary.receiptType,
       closedAt: new Date(completedSummary.closedAt),
       totalAmount: completedSummary.totalAmount,
       waiterName: completedSummary.waiterName,
@@ -399,12 +465,43 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
                 RESTAURANTE ANTICUCHERÍA MATÍAS
               </span>
               <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100">
-                NOTA DE VENTA
+                {completedSummary.receiptType === "FACTURA"
+                  ? "FACTURA ELECTRÓNICA"
+                  : completedSummary.receiptType === "BOLETA"
+                  ? "BOLETA DE VENTA ELECTRÓNICA"
+                  : "NOTA DE VENTA"}
               </h3>
+              <p className="text-[11px] text-zinc-500 font-mono">
+                {completedSummary.receiptType === "FACTURA"
+                  ? `RUC: 20608542911 · SERIE: F001-000${completedSummary.tableLabel}`
+                  : completedSummary.receiptType === "BOLETA"
+                  ? `RUC: 20608542911 · SERIE: B001-000${completedSummary.tableLabel}`
+                  : `TICKET SERIE: NV01-000${completedSummary.tableLabel}`}
+              </p>
               <div className="flex items-center justify-center gap-3 text-xs text-zinc-500 font-medium pt-1 flex-wrap">
                 <span>Mesa {completedSummary.tableLabel}</span>
                 <span>•</span>
                 <span>Mozo: {completedSummary.waiterName}</span>
+                <span>•</span>
+                <span>Cajero: {completedSummary.cashierName}</span>
+              </div>
+              <div className="pt-2 text-xs text-zinc-700 dark:text-zinc-300 font-semibold space-y-0.5 border-t border-dashed border-zinc-200 dark:border-zinc-800 mt-2">
+                <div className="flex items-center justify-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-[#F39200]" />
+                  <span>
+                    {completedSummary.receiptType === "FACTURA" ? "RAZÓN SOCIAL: " : "CLIENTE: "}
+                    <strong className="uppercase">
+                      {completedSummary.customerName ||
+                        (completedSummary.receiptType === "FACTURA" ? "EMPRESA" : "PÚBLICO GENERAL")}
+                    </strong>
+                  </span>
+                </div>
+                {completedSummary.customerDni && (
+                  <p className="text-[11px] text-zinc-500 font-mono">
+                    {completedSummary.receiptType === "FACTURA" ? "RUC: " : "DNI: "}
+                    <strong>{completedSummary.customerDni}</strong>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -429,6 +526,19 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
 
             {/* Financial Summary & Breakdown of All Payments */}
             <div className="bg-[#F8F5EE] dark:bg-zinc-800/60 p-4 rounded-2xl space-y-3 border border-[#E5DFD3] dark:border-zinc-800 text-xs">
+              {(completedSummary.receiptType === "FACTURA" || completedSummary.receiptType === "BOLETA") && (
+                <div className="space-y-1 pb-2 border-b border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 font-medium">
+                  <div className="flex justify-between items-center">
+                    <span>OP. GRAVADA:</span>
+                    <span>S/ {(completedSummary.totalAmount / 1.18).toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>I.G.V. (18%):</span>
+                    <span>S/ {(completedSummary.totalAmount - completedSummary.totalAmount / 1.18).toFixed(2)}</span>
+                  </div>
+                </div>
+              )}
+
               <div className="flex justify-between items-center text-base font-black text-zinc-900 dark:text-zinc-100 border-b border-zinc-200 dark:border-zinc-700 pb-2">
                 <span>TOTAL PAGADO:</span>
                 <span className="text-emerald-600 dark:text-emerald-400">
@@ -614,6 +724,64 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
         {/* Left Column: Order Line Breakdown & Completed Payments */}
         <div className="lg:col-span-5 xl:col-span-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-sm flex flex-col justify-between">
           <div className="space-y-4">
+            {/* Comprobante & Cliente Selected Banner */}
+            <div className="p-4 rounded-2xl bg-[#F8F5EE] dark:bg-zinc-800/70 border border-[#E5DFD3] dark:border-zinc-700 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <Receipt className="w-4 h-4 text-[#F39200]" />
+                  <span className="text-[11px] font-black uppercase text-zinc-500 tracking-wider">
+                    Comprobante
+                  </span>
+                </div>
+                <Badge
+                  className={`text-[10px] font-black uppercase px-2 py-0.5 border-0 ${
+                    receiptType === "FACTURA"
+                      ? "bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300"
+                      : receiptType === "BOLETA"
+                      ? "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300"
+                      : "bg-amber-100 text-[#874800] dark:bg-amber-950 dark:text-amber-300"
+                  }`}
+                >
+                  {receiptType === "FACTURA"
+                    ? "Factura Electrónica"
+                    : receiptType === "BOLETA"
+                    ? "Boleta de Venta"
+                    : "Nota de Venta"}
+                </Badge>
+              </div>
+
+              <div className="flex items-start justify-between gap-2 pt-1 border-t border-zinc-200 dark:border-zinc-700/60">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-xs font-black text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-[#F39200] shrink-0" />
+                    <span className="truncate">
+                      {customerName || (receiptType === "FACTURA" ? "Empresa no especificada" : "Público General")}
+                    </span>
+                  </p>
+                  {customerDni ? (
+                    <p className="text-[11px] text-zinc-500 font-mono pl-5">
+                      {receiptType === "FACTURA" ? "RUC" : "DNI"}: <strong>{customerDni}</strong>
+                    </p>
+                  ) : (
+                    <p className="text-[11px] text-zinc-400 pl-5">
+                      Sin DNI registrado
+                    </p>
+                  )}
+                </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsCustomerModalOpen(true)}
+                  className="rounded-xl text-[11px] font-bold h-7 px-2.5 shrink-0 border-[#E5DFD3] dark:border-zinc-700 hover:bg-white dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 gap-1.5 cursor-pointer"
+                >
+                  <Edit3 className="w-3 h-3 text-[#F39200]" />
+                  <span>Modificar</span>
+                </Button>
+              </div>
+            </div>
+
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#F39200]" />
@@ -1098,6 +1266,47 @@ export const PaymentView: React.FC<PaymentViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Customer / Comprobante Edit Modal */}
+      <CustomerAssignDialog
+        isOpen={isCustomerModalOpen}
+        tableLabel={`Mesa ${table.label}`}
+        title="Modificar Tipo de Comprobante y Cliente"
+        confirmButtonText="Guardar Cambios"
+        initialData={{
+          dni: customerDni,
+          name: customerName,
+          receiptType: receiptType,
+        }}
+        isEditMode={true}
+        onClose={() => setIsCustomerModalOpen(false)}
+        onConfirm={async (data) => {
+          setReceiptType(data.receiptType)
+          setCustomerName(data.name)
+          setCustomerDni(data.dni)
+          try {
+            localStorage.setItem(`table_${table.id}_receipt_type`, data.receiptType)
+          } catch {}
+          if (token) {
+            await updateTableCustomerAsync(token, table.id, {
+              dni: data.dni,
+              name: data.name,
+              phone: data.phone,
+              email: data.email,
+            })
+          }
+          setIsCustomerModalOpen(false)
+          toast.success(
+            `Comprobante actualizado a: ${
+              data.receiptType === "FACTURA"
+                ? "Factura Electrónica"
+                : data.receiptType === "BOLETA"
+                ? "Boleta de Venta"
+                : "Nota de Venta"
+            }`
+          )
+        }}
+      />
     </div>
   )
 }

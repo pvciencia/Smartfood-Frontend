@@ -9,7 +9,9 @@ export async function printThermalReceipt(
   floorName: string,
   waiter: string,
   payment: PaymentInfo | undefined,
-  closedAt: Date
+  closedAt: Date,
+  customerName?: string,
+  customerDni?: string
 ) {
   const user = useAuth.getState().user
   const cashierName = user
@@ -18,6 +20,8 @@ export async function printThermalReceipt(
 
   return printPaymentReceipt({
     tableLabel,
+    customerName,
+    customerDni,
     closedAt,
     totalAmount: total,
     waiterName: waiter || "Mozo",

@@ -3,17 +3,25 @@
 import React, { useState, useEffect } from "react"
 import Link from "next/link"
 import { useParams, useRouter } from "next/navigation"
-import { ArrowLeft, Table as TableIcon, Layers, User, PlusCircle, ShoppingBag, ArrowRight } from "lucide-react"
+import {
+  ArrowLeft,
+  Table as TableIcon,
+  Layers,
+  User,
+  PlusCircle,
+  ShoppingBag,
+  ArrowRight,
+  Receipt,
+} from "lucide-react"
 import { toast } from "sonner"
 import { useTables } from "@/app/dashboard/tables/useTables"
 import { TableStatusBadge } from "../../components/table-status-badge"
 import { ProductCatalog } from "../../components/product-catalog"
 import { OrderSummarySidebar } from "../../components/order-summary-sidebar"
-import { TablePaymentModal } from "../../components/table-payment-modal"
-import { Product } from "@/types/table"
+import { CustomerAssignDialog } from "../../components/customer-assign-dialog"
+import { Product, ReceiptType } from "@/types/table"
 import { useAuth } from "@/app/auth/useAuth"
 import { useCatalog } from "@/app/dashboard/products/useCatalog"
-
 
 export default function SelectProductsPage() {
   const params = useParams()
@@ -47,14 +55,26 @@ export default function SelectProductsPage() {
     removeDraftLine,
     confirmRound,
     confirmRoundAsync,
-    closeTableOrder,
+    updateTableCustomerAsync,
   } = useTables()
 
-  const [isPaymentOpen, setIsPaymentOpen] = useState(false)
+  const [isCustomerModalForPayment, setIsCustomerModalForPayment] = useState(false)
+  const [isEditCustomerOpen, setIsEditCustomerOpen] = useState(false)
 
   const table = tables.find((t) => t.id === tableId)
   const order = tableId ? orders[tableId] : undefined
   const floor = table ? floors.find((f) => f.id === table.floorId) : undefined
+
+  const currentCustomerName =
+    order?.customerName ||
+    order?.customer?.name ||
+    table?.customerName ||
+    table?.customer?.name
+  const currentCustomerDni =
+    order?.customerDni ||
+    order?.customer?.dni ||
+    table?.customerDni ||
+    table?.customer?.dni
 
   if (!isMounted) {
     return null
@@ -143,11 +163,55 @@ export default function SelectProductsPage() {
     router.push(`/dashboard/tables/${table.id}`)
   }
 
-  const handleCloseOrder = (paymentInfo: any) => {
-    closeTableOrder(table.id, paymentInfo)
-    setIsPaymentOpen(false)
-    toast.success(`Mesa ${table.label} cobrada y cerrada exitosamente`)
-    router.push("/dashboard/tables")
+  // Handle flow when clicking "Cobrar": prompts customer/comprobante modal then sends to payment page
+  const handleOpenCobrar = () => {
+    setIsCustomerModalForPayment(true)
+  }
+
+  const handleConfirmCustomerAndGoToPayment = async (data: {
+    dni: string
+    name: string
+    phone?: string
+    email?: string
+    receiptType: ReceiptType
+  }) => {
+    if (token) {
+      await updateTableCustomerAsync(token, table.id, {
+        dni: data.dni,
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+      })
+    }
+    openTable(table.id, table.waiter || loggedInUserName, {
+      dni: data.dni,
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+    })
+    try {
+      localStorage.setItem(`table_${table.id}_receipt_type`, data.receiptType)
+    } catch {}
+    setIsCustomerModalForPayment(false)
+    router.push(`/dashboard/tables/${table.id}/payment`)
+  }
+
+  const handleUpdateCustomer = async (cust: {
+    dni: string
+    name: string
+    phone?: string
+    email?: string
+    receiptType: ReceiptType
+  }) => {
+    if (token) {
+      await updateTableCustomerAsync(token, table.id, cust)
+    }
+    openTable(table.id, table.waiter || loggedInUserName, cust)
+    try {
+      localStorage.setItem(`table_${table.id}_receipt_type`, cust.receiptType)
+    } catch {}
+    toast.success(`Cliente actualizado: ${cust.name}`)
+    setIsEditCustomerOpen(false)
   }
 
   const draftLines = order?.draftLines || []
@@ -189,7 +253,7 @@ export default function SelectProductsPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-zinc-500 font-medium mt-0.5">
+            <div className="flex items-center gap-2.5 text-xs text-zinc-500 font-medium mt-0.5 flex-wrap">
               <span className="flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-zinc-400" />
                 {floor?.name || "Primer Piso"}
@@ -199,6 +263,29 @@ export default function SelectProductsPage() {
                   <User className="w-3.5 h-3.5 text-zinc-400" />
                   Garzón: {table.waiter}
                 </span>
+              )}
+              {currentCustomerName ? (
+                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold">
+                  <User className="w-3 h-3 text-[#F39200]" />
+                  Cliente: <span className="font-bold">{currentCustomerName}</span>
+                  {currentCustomerDni ? ` · ${currentCustomerDni}` : ""}
+                  <button
+                    type="button"
+                    onClick={() => setIsEditCustomerOpen(true)}
+                    className="ml-1 text-[11px] underline text-[#874800] dark:text-[#FDBA74] hover:text-[#F39200] cursor-pointer"
+                  >
+                    Cambiar
+                  </button>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsEditCustomerOpen(true)}
+                  className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 underline cursor-pointer"
+                >
+                  <User className="w-3.5 h-3.5 text-zinc-400" />
+                  <span>Identificar cliente (opcional)</span>
+                </button>
               )}
               {existingRounds.length > 0 && (
                 <span className="text-[#874800] dark:text-[#FDBA74] font-semibold">
@@ -232,9 +319,10 @@ export default function SelectProductsPage() {
             onUpdateQty={(lineId, delta) => updateDraftQty(table.id, lineId, delta)}
             onRemoveLine={(lineId) => removeDraftLine(table.id, lineId)}
             onConfirmRound={handleConfirmRound}
-            onOpenPayment={() => router.push(`/dashboard/tables/${table.id}/payment`)}
+            onOpenPayment={handleOpenCobrar}
             onAddMoreClick={() => setMobileTab("catalog")}
             submitButtonText={`Enviar Ronda ${nextRoundNum}`}
+            showCobrarButton={existingRounds.length > 0}
           />
         </div>
       </div>
@@ -261,14 +349,35 @@ export default function SelectProductsPage() {
         </div>
       )}
 
-      {/* Payment Process Modal */}
-      <TablePaymentModal
-        table={table}
-        order={order}
-        totalAmount={totalAccumulatedPrevious + draftTotal}
-        isOpen={isPaymentOpen}
-        onClose={() => setIsPaymentOpen(false)}
-        onCloseOrder={handleCloseOrder}
+      {/* Customer & Comprobante Modal Triggered On Cobrar */}
+      <CustomerAssignDialog
+        isOpen={isCustomerModalForPayment}
+        tableLabel={`Mesa ${table.label}`}
+        onClose={() => setIsCustomerModalForPayment(false)}
+        onConfirm={handleConfirmCustomerAndGoToPayment}
+        title="Datos para Cobro y Comprobante"
+        confirmButtonText="Continuar al Pago"
+        initialData={{
+          dni: currentCustomerDni,
+          name: currentCustomerName,
+          receiptType: (currentCustomerDni?.length === 11 ? "FACTURA" : "BOLETA"),
+        }}
+      />
+
+      {/* Edit Customer Dialog */}
+      <CustomerAssignDialog
+        isOpen={isEditCustomerOpen}
+        tableLabel={`Mesa ${table.label}`}
+        onClose={() => setIsEditCustomerOpen(false)}
+        onConfirm={handleUpdateCustomer}
+        isEditMode={true}
+        title="Modificar Cliente / Comprobante"
+        confirmButtonText="Guardar Cambios"
+        initialData={{
+          dni: currentCustomerDni,
+          name: currentCustomerName,
+          receiptType: (currentCustomerDni?.length === 11 ? "FACTURA" : "BOLETA"),
+        }}
       />
     </div>
   )
